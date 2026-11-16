@@ -17,7 +17,8 @@ export const FAQS: { q: string; a: string; body: ReactNode }[] = [
         a: "I'm Talha, an AI engineer and entrepreneur from Lahore, Pakistan. I build AI-powered products, intelligent automation systems, and scalable software while sharing what I build and learn along the way.",
         body: (
             <p>
-                I&apos;m Talha, an AI engineer and entrepreneur from Lahore, Pakistan. I build AI-powered products, intelligent automation systems, and scalable software while sharing what I build and learn along the way.
+                I&apos;m Talha, an AI engineer and entrepreneur from Lahore, Pakistan. I build AI-powered products, intelligent automation systems, and scalable software while sharing what I build and learn along the way.{" "}
+                <Link to="/about">More about me</Link>.
             </p>
         ),
     },

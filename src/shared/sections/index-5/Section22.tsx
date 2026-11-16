@@ -189,7 +189,7 @@ export default function Section2() {
                                                 <div key={i} className="sec-2-home-5__avatar-sm">
                                                     <img
                                                         src={src}
-                                                        alt="Talha at a Global AI Show event"
+                                                        alt="Ustahub field team in Pakistan"
                                                         width={65}
                                                         height={65}
                                                         className="img-cover" loading="lazy" />

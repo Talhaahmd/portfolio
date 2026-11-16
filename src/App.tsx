@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import Home5Page from "@/pages/Home5Page";
+import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
 import ResourcesPage from "@/pages/ResourcesPage";
 import ClaudeSkillsPage from "@/pages/ClaudeSkillsPage";
@@ -14,6 +15,7 @@ export default function App() {
     <Routes>
       <Route element={<MainLayout headerStyle={5} footerStyle={5} />}>
         <Route path="/" element={<Home5Page />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/claude-skills" element={<ClaudeSkillsPage />} />
         <Route path="/ai-websites" element={<AiWebsitesPage />} />

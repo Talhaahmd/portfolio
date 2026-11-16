@@ -14,6 +14,7 @@ const RESOURCE_LINKS: Item[] = [
 
 const MENU_LINKS: Item[] = [
   { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -40,7 +41,7 @@ export default function MainMenu() {
 
   return (
     <MainMenuRootList>
-      {MENU_LINKS.slice(0, 1).map((item) => (
+      {MENU_LINKS.slice(0, 2).map((item) => (
         <li key={item.label}>
           <MenuLink to={item.to} label={item.label} />
         </li>
@@ -60,7 +61,7 @@ export default function MainMenu() {
           ))}
         </ul>
       </li>
-      {MENU_LINKS.slice(1).map((item) => (
+      {MENU_LINKS.slice(2).map((item) => (
         <li key={item.label}>
           <MenuLink to={item.to} label={item.label} />
         </li>

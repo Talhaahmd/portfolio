@@ -3,6 +3,7 @@ import { canonicalPath } from "@/seo/site";
 import "./Breadcrumbs.css";
 
 const ALL = [
+  { to: "/about", title: "About Talha", text: "Background, career, clients and highlights." },
   { to: "/90-days-roadmap", title: "90 Days Roadmap", text: "A step-by-step plan and free downloads to land international remote jobs." },
   { to: "/claude-skills", title: "Claude Skills for Freelancers", text: "Six Claude skills for marketing, sales and client work, with setup steps." },
   { to: "/ai-websites", title: "AI Websites", text: "239 free AI website designs with hover previews and filters." },
