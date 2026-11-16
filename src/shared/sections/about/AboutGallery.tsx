@@ -1,4 +1,4 @@
-import Marquee from "react-fast-marquee";
+import Marquee from "@/shared/elements/SafeMarquee";
 import "./about.css";
 
 const PHOTOS = [1, 2, 3, 4, 5].map((n) => ({ src: `/assets/imgs/about/field-${n}.webp`, alt: `Ustahub fieldwork in Pakistan, photo ${n}` }));

@@ -1,4 +1,4 @@
-import Marquee from "react-fast-marquee";
+import Marquee from "@/shared/elements/SafeMarquee";
 import RevealText from "@/shared/effects/RevealText";
 import SocialLinks from "@/shared/elements/SocialLinks";
 import Breadcrumbs from "@/shared/elements/Breadcrumbs";
