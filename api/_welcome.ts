@@ -63,7 +63,8 @@ export function welcomeHtml(unsubscribeUrl: string): string {
   @media screen and (max-width: 600px) {
     .container { width: 100% !important; max-width: 100% !important; }
     .px { padding-left: 20px !important; padding-right: 20px !important; }
-    .h1 { font-size: 46px !important; line-height: 46px !important; letter-spacing: -1.6px !important; }
+    .h1 { font-size: 40px !important; line-height: 41px !important; letter-spacing: -1.4px !important; }
+    .banner { background-size: auto 88% !important; background-position: right bottom !important; }
     .banner-pad { padding-top: 22px !important; }
     .stack { display: block !important; width: 100% !important; max-width: 100% !important; }
     .stack-gap { padding-top: 16px !important; }
@@ -77,7 +78,7 @@ export function welcomeHtml(unsubscribeUrl: string): string {
     .card-title { font-size: 26px !important; }
   }
   @media screen and (max-width: 360px) {
-    .h1 { font-size: 40px !important; line-height: 40px !important; }
+    .h1 { font-size: 36px !important; line-height: 37px !important; }
     .tile-num { font-size: 26px !important; line-height: 28px !important; }
     .tile td { padding: 14px !important; }
   }
@@ -98,7 +99,13 @@ export function welcomeHtml(unsubscribeUrl: string): string {
 
     <!-- ===================== HERO (solid orange) ===================== -->
     <tr>
-      <td bgcolor="${O}" valign="top" style="background:${O};">
+      <td class="banner" background="${SITE}/assets/email/welcome-banner.jpg" bgcolor="${O}" valign="top"
+          style="background:${O} url('${SITE}/assets/email/welcome-banner.jpg') no-repeat right top;background-size:cover;background-position:right top;">
+        <!--[if gte mso 9]>
+        <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:470px;">
+        <v:fill type="frame" src="${SITE}/assets/email/welcome-banner.jpg" color="${O}" />
+        <v:textbox inset="0,0,0,0">
+        <![endif]-->
         <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
           <tr>
             <td class="px banner-pad" style="padding:30px 30px 0 30px;">
@@ -130,6 +137,7 @@ export function welcomeHtml(unsubscribeUrl: string): string {
             </td>
           </tr>
         </table>
+        <!--[if gte mso 9]></v:textbox></v:rect><![endif]-->
       </td>
     </tr>
 
@@ -148,26 +156,13 @@ export function welcomeHtml(unsubscribeUrl: string): string {
               </table>
               <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td width="50%" valign="top" style="padding:0 8px 8px 0;">
-                    <table class="tile" role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
-                      <tr><td class="font" bgcolor="${O}" height="124" valign="top" style="background:${O};border-radius:22px;padding:16px;height:124px;font-size:19px;line-height:23px;color:#ffffff;">Why stay<br>subscribed?</td></tr>
-                    </table>
-                  </td>
-                  <td width="50%" valign="middle" align="center" style="padding:0 0 8px 8px;">
-                    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
-                      <tr><td class="tile-num font" align="center" style="font-size:38px;line-height:40px;font-weight:500;letter-spacing:-1px;color:#ffffff;">Free</td></tr>
-                      <tr><td class="font" align="center" style="padding-top:6px;font-size:13px;line-height:17px;color:#ffffff;">templates, guides<br>&amp; downloads</td></tr>
-                    </table>
-                  </td>
-                </tr>
-                <tr>
-                  <td width="50%" valign="middle" align="center" style="padding:8px 8px 0 0;">
+                  <td width="50%" valign="middle" align="center" style="padding:0 8px 0 0;">
                     <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
                       <tr><td class="tile-num font" align="center" style="font-size:38px;line-height:40px;font-weight:500;letter-spacing:-1px;color:#ffffff;">Live</td></tr>
                       <tr><td class="font" align="center" style="padding-top:6px;font-size:13px;line-height:17px;color:#ffffff;">webinars<br>&amp; Q&amp;As</td></tr>
                     </table>
                   </td>
-                  <td width="50%" valign="top" style="padding:8px 0 0 8px;">
+                  <td width="50%" valign="top" style="padding:0 0 0 8px;">
                     <table class="tile" role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
                       <tr>
                         <td bgcolor="${O}" height="124" valign="top" style="background:${O};border-radius:22px;padding:14px 16px 16px 16px;height:124px;">
