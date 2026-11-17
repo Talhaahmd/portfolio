@@ -9,6 +9,7 @@ const RESOURCE_LINKS: Item[] = [
   { to: "/claude-skills", label: "Claude Skills" },
   { to: "/ai-websites", label: "AI Websites" },
   { to: "/lead-generation", label: "Lead Generation" },
+  { to: "/email-marketing", label: "Email Marketing" },
   { to: "/90-days-roadmap", label: "90 Days Roadmap" },
 ];
 

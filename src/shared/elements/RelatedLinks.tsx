@@ -8,6 +8,7 @@ const ALL = [
   { to: "/claude-skills", title: "Claude Skills for Freelancers", text: "Six Claude skills for marketing, sales and client work, with setup steps." },
   { to: "/ai-websites", title: "AI Websites", text: "239 free AI website designs with hover previews and filters." },
   { to: "/lead-generation", title: "Lead Generation", text: "Generate leads with Claude and LinkedIn, with a full video guide." },
+  { to: "/email-marketing", title: "Email Marketing", text: "A complete guide plus 24 free HTML email templates you can copy." },
   { to: "/resources", title: "Claude Motion Graphics", text: "83 AI motion graphics made with Claude, each with the exact prompt." },
   { to: "/contact", title: "Contact and book a call", text: "Questions, collaborations or a project? Send a message or book a call." },
 ];
