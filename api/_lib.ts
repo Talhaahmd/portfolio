@@ -120,7 +120,8 @@ export async function sb(path: string, init: { method?: string; body?: unknown; 
     method: init.method || "GET",
     headers: {
       apikey: key,
-      Authorization: `Bearer ${key}`,
+      // Legacy service_role keys are JWTs and go in Authorization too; the new sb_secret_ keys are sent as apikey only.
+      ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }),
       "Content-Type": "application/json",
       ...(init.prefer ? { Prefer: init.prefer } : {}),
     },
