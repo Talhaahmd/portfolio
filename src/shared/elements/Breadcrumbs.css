@@ -7,8 +7,8 @@
 .tbc-byline a{text-decoration:underline;text-underline-offset:3px}
 .tbc-related{padding:72px 0}
 .tbc-related h2{font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-.03em;margin:0 0 28px}
-.tbc-related__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tbc-related__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .tbc-related__card{display:block;border:1px solid rgba(0,0,0,.12);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
 .tbc-related__card:hover{transform:translateY(-3px);border-color:#111}
-.tbc-related__card img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover}
+.tbc-related__card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .tbc-related__card strong{display:block;font-size:19px;padding:16px 20px 20px}

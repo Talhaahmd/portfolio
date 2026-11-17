@@ -2,17 +2,19 @@ import { Link, useLocation } from "react-router-dom";
 import { canonicalPath } from "@/seo/site";
 import "./Breadcrumbs.css";
 
+const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+
+// Resource pages only. Thumbnails are the YouTube videos used on each page (same style as the home page resource cards).
 const ALL = [
-  { to: "/about", img: "about", title: "About Talha" },
-  { to: "/90-days-roadmap", img: "roadmap", title: "90 Days Roadmap" },
-  { to: "/claude-skills", img: "skills", title: "Claude Skills for Freelancers" },
-  { to: "/ai-websites", img: "websites", title: "AI Websites" },
-  { to: "/lead-generation", img: "leads", title: "Lead Generation" },
-  { to: "/email-marketing", img: "email", title: "Email Marketing" },
-  { to: "/resources", img: "motion", title: "Claude Motion Graphics" },
+  { to: "/90-days-roadmap", img: thumb("z9LbYi_YeOU"), title: "Your 90 Days Roadmap" },
+  { to: "/resources", img: thumb("I1t-e21brR8"), title: "Claude Motion Graphics" },
+  { to: "/claude-skills", img: thumb("V9xPG7KTbbI"), title: "Claude Skills for Freelancers" },
+  { to: "/ai-websites", img: thumb("z9LbYi_YeOU"), title: "AI Websites" },
+  { to: "/lead-generation", img: thumb("hSNBZ6rMn6o"), title: "Lead Generation" },
+  { to: "/email-marketing", img: thumb("z9LbYi_YeOU"), title: "Email Marketing" },
 ];
 
-// "Keep exploring" cards: internal links to the other pages (current page excluded).
+// "Keep exploring" cards: the other resource pages (current page excluded).
 export default function RelatedLinks() {
   const here = canonicalPath(useLocation().pathname);
   return (
@@ -22,7 +24,7 @@ export default function RelatedLinks() {
         <div className="tbc-related__grid">
           {ALL.filter((l) => l.to !== here).map((l) => (
             <Link key={l.to} to={l.to} className="tbc-related__card">
-              <img src={`/assets/related/${l.img}.jpg`} alt="" width={1000} height={600} loading="lazy" decoding="async" />
+              <img src={l.img} alt={l.title} width={600} height={338} loading="lazy" decoding="async" />
               <strong>{l.title}</strong>
             </Link>
           ))}
