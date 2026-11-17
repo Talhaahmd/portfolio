@@ -56,3 +56,9 @@
 .em-modal__stage iframe{width:100%!important;border-radius:0}
   .em-chip{padding:8px 13px;font-size:13px}
 }
+
+.em-card__meta{margin:6px 0 0;font-size:13px;line-height:1.45;color:#555}
+.em-card__meta b{display:inline-block;margin-right:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E13A2D}
+.em-modal__meta{display:flex;flex-wrap:wrap;gap:6px 20px;padding:10px 20px;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;line-height:1.4;color:#444;background:#fafafa}
+.em-modal__meta b{margin-right:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E13A2D}
+@media (max-width:640px){.em-modal__meta{display:none}}

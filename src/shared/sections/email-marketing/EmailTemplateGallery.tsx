@@ -3,6 +3,10 @@ import { createPortal } from "react-dom";
 import { CATEGORIES, TEMPLATES, type EmailTemplate } from "./templates";
 import "./email-marketing.css";
 
+// Hero images are hosted with the site. Previews load them from the current origin; copied HTML points at the live site so it works anywhere.
+const PUBLIC_BASE = "https://www.klarus.io/assets/email-templates/";
+const previewBase = () => `${window.location.origin}/assets/email-templates/`;
+
 /** Copies synchronously inside the click first (works in every browser), then falls back to the async Clipboard API. */
 function copyText(text: string): Promise<boolean> {
     try {
@@ -43,7 +47,7 @@ function LivePreview({ template }: { template: EmailTemplate }) {
     }, []);
 
     // Thumbnails skip the web-font stylesheet so they paint instantly; the copied HTML and the full preview keep it
-    const html = useMemo(() => (visible ? template.build().replace(/<link[^>]*fonts\.googleapis\.com[^>]*>/, "") : ""), [visible, template]);
+    const html = useMemo(() => (visible ? template.build(previewBase()).replace(/<link[^>]*fonts\.googleapis\.com[^>]*>/, "") : ""), [visible, template]);
     return (
         <div className="em-preview" ref={wrap}>
             {visible ? (
@@ -68,7 +72,8 @@ function PreviewModal({ template, onClose, onCopy, copied, startView = "desktop"
     const [view, setView] = useState<View>(startView);
     const codeRef = useRef<HTMLTextAreaElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
-    const html = useMemo(() => template.build(), [template]);
+    const html = useMemo(() => template.build(previewBase()), [template]);
+    const code = useMemo(() => template.build(PUBLIC_BASE), [template]);
 
     useEffect(() => {
         const prev = document.body.style.overflow;
@@ -107,13 +112,18 @@ function PreviewModal({ template, onClose, onCopy, copied, startView = "desktop"
                         </button>
                     </div>
                 </div>
+                <div className="em-modal__meta">
+                    <span><b>Subject</b> {template.subject}</span>
+                    <span><b>Preheader</b> {template.preheader}</span>
+                    <span><b>Tip</b> {template.tip}</span>
+                </div>
                 <div className="em-modal__stage">
                     {view === "code" ? (
                         <textarea
                             ref={codeRef}
                             className="em-code"
                             readOnly
-                            value={html}
+                            value={code}
                             aria-label={`${template.name} HTML source`}
                             onFocus={(e) => e.currentTarget.select()}
                         />
@@ -136,7 +146,7 @@ export default function EmailTemplateGallery() {
     const list = filter === "All" ? TEMPLATES : TEMPLATES.filter((t) => t.category === filter);
 
     const copy = async (t: EmailTemplate) => {
-        if (await copyText(t.build())) {
+        if (await copyText(t.build(PUBLIC_BASE))) {
             setCopiedId(t.id);
             window.clearTimeout(timer.current);
             timer.current = window.setTimeout(() => setCopiedId(null), 2200);
@@ -163,7 +173,7 @@ export default function EmailTemplateGallery() {
                             Merge tags like <code>{"{{unsubscribe_url}}"}</code> and <code>{"{{first_name}}"}</code> work in most tools. Rename them to match yours.
                         </li>
                         <li>
-                            Photos load from <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a> (free to use). Replace them with your own before sending.
+                            Hero images are custom-made for these templates and hosted on this site, so the HTML works as soon as you paste it. Product photos come from <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a> (free to use). Swap both for your own before sending.
                         </li>
                     </ul>
                 </div>
@@ -188,6 +198,8 @@ export default function EmailTemplateGallery() {
                                 <span className="em-tag">{t.category}</span>
                                 <h3>{t.name}</h3>
                                 <p>{t.description}</p>
+                                <p className="em-card__meta"><b>Subject</b> {t.subject}</p>
+                                <p className="em-card__meta"><b>Best for</b> {t.bestFor}</p>
                                 <div className="em-card__actions">
                                     <button type="button" className="em-btn em-btn--primary" onClick={() => copy(t)}>
                                         {copiedId === t.id ? "Copied!" : "Copy HTML"}
