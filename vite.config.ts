@@ -104,10 +104,22 @@ function devGateMock(): Plugin {
           return res.end(JSON.stringify({ verified }));
         }
         if (url.pathname === "/api/auth/google/start") {
-          res.setHeader("Set-Cookie", "kl_sub=dev; Path=/; Max-Age=2592000; SameSite=Lax");
-          res.statusCode = 302;
-          res.setHeader("Location", (url.searchParams.get("return") || "/") + "?yt=verified");
-          return res.end();
+          const ret = url.searchParams.get("return") || "/";
+          if (url.searchParams.get("sim") === "sub") {
+            res.setHeader("Set-Cookie", "kl_sub=dev; Path=/; Max-Age=2592000; SameSite=Lax");
+            res.statusCode = 302;
+            res.setHeader("Location", ret + "?yt=verified");
+            return res.end();
+          }
+          if (url.searchParams.get("sim") === "notsub") {
+            res.statusCode = 302;
+            res.setHeader("Location", ret + "?yt=notsub");
+            return res.end();
+          }
+          // Stand-in for Google: choose the result to simulate
+          const q = (v: string) => `?return=${encodeURIComponent(ret)}&sim=${v}`;
+          res.setHeader("Content-Type", "text/html");
+          return res.end(`<body style="font-family:sans-serif;max-width:420px;margin:80px auto;text-align:center"><h2>Dev mock of Google</h2><p>On the live site Google checks your real YouTube subscriptions. Pick a result to simulate:</p><p><a href="${q("sub")}">Simulate: subscribed</a></p><p><a href="${q("notsub")}">Simulate: NOT subscribed</a></p></body>`);
         }
         if (url.pathname === "/api/entry" && req.method === "POST") {
           let body = "";
