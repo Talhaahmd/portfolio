@@ -1,4 +1,4 @@
-// Welcome / registration-confirmation email, sent once per subscriber via Microsoft Graph.
+// Welcome / onboarding email, sent once per subscriber via Microsoft Graph.
 import { SITE, now, sb, sign } from "./_lib.js";
 import { sendGraphMail } from "./_graph.js";
 import { WELCOME_SUBJECT, welcomeHtml } from "./_welcome.js";
@@ -6,10 +6,10 @@ import { WELCOME_SUBJECT, welcomeHtml } from "./_welcome.js";
 export const unsubscribeUrl = (email: string) => `${SITE}/api/unsubscribe?t=${encodeURIComponent(sign({ e: email, u: 1, exp: now() + 60 * 60 * 24 * 365 * 2 }))}`;
 
 /**
- * Sends the welcome + registration confirmation once per address. Skips people who unsubscribed or already got it.
+ * Sends the welcome email once per address. Skips people who unsubscribed or already got it.
  * Never throws: a mail problem must not break subscription verification.
  */
-export async function sendWelcomeOnce(email: string, name: string, entry?: { id: string; title: string }): Promise<"sent" | "skipped" | "failed"> {
+export async function sendWelcomeOnce(email: string, name: string): Promise<"sent" | "skipped" | "failed"> {
   try {
     const e = encodeURIComponent(email);
     await sb("email_subscribers", { method: "POST", prefer: "resolution=ignore-duplicates,return=minimal", body: { email, name } });
@@ -22,7 +22,7 @@ export async function sendWelcomeOnce(email: string, name: string, entry?: { id:
     if (!claim.ok || !Array.isArray(claim.json) || claim.json.length === 0) return "skipped";
     const unsub = unsubscribeUrl(email);
     try {
-      await sendGraphMail({ to: email, subject: WELCOME_SUBJECT, html: welcomeHtml(unsub, entry), unsubscribeUrl: unsub });
+      await sendGraphMail({ to: email, subject: WELCOME_SUBJECT, html: welcomeHtml(unsub), unsubscribeUrl: unsub });
       return "sent";
     } catch (err) {
       console.error("welcome email failed", (err as Error).message);

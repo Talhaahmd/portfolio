@@ -88,8 +88,8 @@ export default async function handler(req: Req, res: Res) {
       const name = String(c.name || c.given_name || email.split("@")[0] || "Subscriber").slice(0, 80);
       if (!email) return back("error", st.r);
       res.setHeader("Set-Cookie", [clearCookie("kl_oauth"), cookie("kl_sub", sign({ s: randomId(12), e: email, n: name, exp: now() + SUB_TTL }), SUB_TTL)]);
-      const entry = st.res ? await recordEntry(email, name, st.res, st.t || "") : null;
-      await sendWelcomeOnce(email, name, entry && st.res ? { id: entry.entryId, title: st.t || "your resource" } : undefined); // first verification only
+      if (st.res) await recordEntry(email, name, st.res, st.t || "");
+      await sendWelcomeOnce(email, name); // first verification only
     }
     return back(result, st.r);
   } catch {

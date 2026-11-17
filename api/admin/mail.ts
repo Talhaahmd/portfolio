@@ -19,7 +19,7 @@ export default async function handler(req: Req, res: Res) {
     const b = (req.body && typeof req.body === "object" ? req.body : {}) as { action?: string };
     if (!(await mailStatus()).connected) return res.status(400).json({ error: "not_connected" });
     if (b.action === "test") {
-      await sendGraphMail({ to: ADMIN_EMAIL, subject: `[Test] ${WELCOME_SUBJECT}`, html: welcomeHtml(unsubscribeUrl(ADMIN_EMAIL), { id: "KL-TEST000000", title: "Test resource" }), unsubscribeUrl: unsubscribeUrl(ADMIN_EMAIL) });
+      await sendGraphMail({ to: ADMIN_EMAIL, subject: `[Test] ${WELCOME_SUBJECT}`, html: welcomeHtml(unsubscribeUrl(ADMIN_EMAIL)), unsubscribeUrl: unsubscribeUrl(ADMIN_EMAIL) });
       return res.status(200).json({ ok: true, to: ADMIN_EMAIL });
     }
     if (b.action === "announce") return res.status(200).json(await runAnnouncements());

@@ -36,7 +36,7 @@ export default async function handler(req: Req, res: Res) {
     }
     res.setHeader("Set-Cookie", cookie("kl_sub", sign({ s: randomId(12), e: email, n: name, exp: now() + SUB_TTL }), SUB_TTL));
     // Onboarding email (once per address); never blocks the unlock if mail fails
-    await sendWelcomeOnce(email, name, resource ? { id: entryId, title: title || resource } : undefined);
+    await sendWelcomeOnce(email, name);
     return res.status(200).json({ ok: true, entryId });
   } catch {
     return res.status(500).json({ error: "server" });
