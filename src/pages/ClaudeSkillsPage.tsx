@@ -4,6 +4,7 @@ import { itemListSchema } from "@/seo/site";
 import ResourcesHero from "@/shared/sections/resources/ResourcesHero";
 import ClaudeSkillsSection, { SKILLS } from "@/shared/sections/resources/ClaudeSkillsSection";
 import VideoSection from "@/shared/sections/resources/VideoSection";
+import { pageVideo } from "@/data/resourcePages";
 
 export default function ClaudeSkillsPage() {
   return (
@@ -17,11 +18,7 @@ export default function ClaudeSkillsPage() {
         title="Claude Skills Every Freelancer Should Know"
         description="Six Claude skills that cover the work freelancers do every day, from finding and pitching clients to marketing, content and closing deals. Learn what each skill does, how to set it up, and how to use it to deliver better work in less time."
       />
-      <VideoSection
-        videoId="V9xPG7KTbbI"
-        tag="Full YouTube Guide"
-        title="I Tried 100+ Claude Skills And These 6 Will Make You RICH"
-        text="Watch the complete walkthrough of the six Claude skills worth learning, with the full setup and a clear look at how freelancers can use each one to win clients and earn more."
+      <VideoSection {...pageVideo("claude-skills")} tag="Full YouTube Guide"
         bullets={[
           "The 6 skills that stood out from 100+ tested",
           "Full setup, step by step",

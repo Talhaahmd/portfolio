@@ -3,6 +3,7 @@ import PageMeta from "@/seo/PageMeta";
 import RelatedLinks from "@/shared/elements/RelatedLinks";
 import ResourcesHero from "@/shared/sections/resources/ResourcesHero";
 import VideoSection from "@/shared/sections/resources/VideoSection";
+import { pageVideo } from "@/data/resourcePages";
 import AiWebsitesGallery from "@/shared/sections/resources/AiWebsitesGallery";
 import "@/shared/sections/resources/AiWebsitesGallery.css";
 
@@ -17,11 +18,7 @@ export default function AiWebsitesPage() {
                 title="AI Websites"
                 description="A browsable library of free AI-designed websites and hero sections. Hover any design to watch it move, filter by category, and open the full prompt on MotionSites to build your own in minutes."
             />
-            <VideoSection
-                videoId="z9LbYi_YeOU"
-                tag="Full YouTube Guide"
-                title="Your 90 Day Roadmap to a Remote Job From Pakistan"
-                text="Watch the complete walkthrough of the 90-day plan: what to learn, which projects to build, how to set up your portfolio, CV and LinkedIn, and how to start applying to international remote jobs."
+            <VideoSection {...pageVideo("ai-websites")} tag="Full YouTube Guide"
                 bullets={[
                     "Week-by-week plan from skills to job applications",
                     "Build a portfolio, CV and LinkedIn that get noticed",

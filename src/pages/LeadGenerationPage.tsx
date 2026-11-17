@@ -3,6 +3,7 @@ import RelatedLinks from "@/shared/elements/RelatedLinks";
 import { itemListSchema } from "@/seo/site";
 import ResourcesHero from "@/shared/sections/resources/ResourcesHero";
 import VideoSection from "@/shared/sections/resources/VideoSection";
+import { pageVideo } from "@/data/resourcePages";
 import RoadmapResources, { RESOURCES } from "@/shared/sections/resources/RoadmapResources";
 
 export default function LeadGenerationPage() {
@@ -18,11 +19,7 @@ export default function LeadGenerationPage() {
         subtitle="Generate leads with Claude and LinkedIn"
         description="A practical guide to finding prospects on LinkedIn, using Claude to research them and write personal outreach, and turning those conversations into paying clients, without paying for a lead list."
       />
-      <VideoSection
-        videoId="hSNBZ6rMn6o"
-        tag="Full YouTube Guide"
-        title="How to Generate Leads With Claude and LinkedIn"
-        text="Watch the complete walkthrough: how to find the right prospects on LinkedIn, use Claude to research them and write outreach that gets replies, and build a repeatable lead generation routine."
+      <VideoSection {...pageVideo("lead-generation")} tag="Full YouTube Guide"
         bullets={[
           "Find and qualify prospects on LinkedIn",
           "Use Claude to research and personalise outreach",

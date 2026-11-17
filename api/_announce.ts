@@ -2,9 +2,10 @@
 import { CHANNEL_ID, SITE, sb } from "./_lib.js";
 import { getGraphAccessToken, sendGraphMail } from "./_graph.js";
 import { unsubscribeUrl } from "./_mail.js";
+import { RESOURCE_PAGES } from "./_resourcePages.js";
+import { O, YT_CHANNEL, emailBottom, emailHero, emailSendCard, emailTop } from "./_emailparts.js";
 
-const O = "#FF5A1F";
-type Video = { id: string; title: string; published: string };
+export type Video = { id: string; title: string; published: string; description?: string };
 
 export async function fetchLatestVideos(): Promise<Video[]> {
   const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`, { headers: { "User-Agent": "Mozilla/5.0" } });
@@ -15,53 +16,112 @@ export async function fetchLatestVideos(): Promise<Video[]> {
     const id = /<yt:videoId>([^<]+)</.exec(m[1])?.[1];
     const title = /<title>([^<]*)</.exec(m[1])?.[1];
     const published = /<published>([^<]+)</.exec(m[1])?.[1];
-    if (id && title && published) out.push({ id, title: title.replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">"), published });
+    const description = teaser(/<media:description>([\s\S]*?)<\/media:description>/.exec(m[1])?.[1]?.replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">"));
+    if (id && title && published) out.push({ description, id, title: title.replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">"), published });
   }
   return out;
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-export function announcementHtml(v: Video, unsubUrl: string): string {
-  const watch = `https://www.youtube.com/watch?v=${v.id}`;
-  const thumb = `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`;
-  return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(v.title)}</title>
-<style>@media screen and (max-width:600px){.container{width:100%!important}.px{padding-left:20px!important;padding-right:20px!important}.h1{font-size:28px!important;line-height:31px!important}}</style></head>
-<body style="margin:0;padding:0;background:#000000;">
-<div style="display:none;font-size:1px;line-height:1px;max-height:0;overflow:hidden;opacity:0;">New video is live: ${esc(v.title)}</div>
-<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background:#000000;"><tr><td align="center">
-<table role="presentation" class="container" width="600" border="0" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#000000;">
-  <tr><td class="px" bgcolor="${O}" style="background:${O};padding:26px 30px;">
-    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr>
-      <td><img src="${SITE}/assets/email/logo-white.png" width="120" alt="Talha Speaks AI" style="display:block;width:120px;height:auto;"></td>
-      <td align="right"><span style="display:inline-block;background:#000000;color:#ffffff;border-radius:999px;padding:9px 16px;font:500 13px/13px 'Helvetica Neue',Helvetica,Arial,sans-serif;">New video</span></td>
-    </tr></table>
-  </td></tr>
-  <tr><td class="px" style="padding:28px 30px 0 30px;">
-    <a href="${watch}" target="_blank"><img src="${thumb}" width="540" alt="${esc(v.title)}" style="display:block;width:100%;max-width:540px;height:auto;border-radius:18px;"></a>
-  </td></tr>
-  <tr><td class="px h1" style="padding:24px 30px 0 30px;font:500 32px/35px 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-1px;color:#ffffff;">${esc(v.title)}</td></tr>
-  <tr><td class="px" style="padding:12px 30px 0 30px;font:400 15px/23px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#d6d6d6;">A new video is live on the channel. Watch it now, and grab the free resources that go with it on the site.</td></tr>
-  <tr><td class="px" style="padding:24px 30px 0 30px;">
-    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="${O}" style="background:${O};border-radius:16px;">
-      <a href="${watch}" target="_blank" style="display:block;padding:18px 10px;font:700 16px/18px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#ffffff;text-decoration:none;">Watch the video &rarr;</a>
-    </td></tr></table>
-  </td></tr>
-  <tr><td class="px" align="center" style="padding:18px 30px 0 30px;font:400 14px/20px 'Helvetica Neue',Helvetica,Arial,sans-serif;"><a href="${SITE}/resources" style="color:${O};text-decoration:underline;">Explore all free resources</a></td></tr>
-  <tr><td class="px" align="center" style="padding:36px 30px 40px 30px;font:400 12px/18px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#6f6f6f;">
-    Talha Speaks AI &middot; Lahore, Pakistan<br>You get this because you subscribed to the channel and verified on klarus.io.
-    <a href="${unsubUrl}" style="color:#9a9a9a;text-decoration:underline;">Unsubscribe</a> from video announcements.
-  </td></tr>
-</table></td></tr></table></body></html>`;
+/** First paragraph of the YouTube description, without links, trimmed to a short teaser. */
+export function teaser(desc: string | undefined, max = 230): string {
+  const first = (desc || "").replace(/https?:\/\/\S+/g, "").split(/\n\s*\n/).map((x) => x.replace(/\s+/g, " ").trim()).find((x) => x.length > 20) || "";
+  if (first.length <= max) return first;
+  const cut = first.slice(0, max);
+  return cut.slice(0, Math.max(cut.lastIndexOf(" "), 120)).replace(/[,;:.\s-]+$/, "") + "\u2026";
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** maxres exists for HD uploads only; fall back to the standard thumbnail so the email never shows a broken image. */
+export async function pickThumb(id: string): Promise<string> {
+  try {
+    const r = await fetch(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, { method: "HEAD" });
+    if (r.ok) return `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  } catch {
+    /* use fallback */
+  }
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}
+
+const UTM = "?utm_source=email&amp;utm_medium=announcement&amp;utm_campaign=new-video";
+
+export function announcementHtml(v: Video, unsubUrl: string, thumb = `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, pagePath = "/resources"): string {
+  const watch = `https://www.youtube.com/watch?v=${v.id}`;
+  const blurb = esc(v.description || "") || "A new video is live on the channel. Watch it now, then grab the free resources that go with it on the site.";
+  return `${emailTop(esc(v.title), `New video is live: ${esc(v.title)}`, UTM)}<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background:#000000;">
+<tr><td align="center" style="padding:0;">
+
+  <!--[if mso]><table role="presentation" width="600" align="center" border="0" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+  <table role="presentation" class="container" width="600" border="0" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#000000;">
+
+${emailHero({
+    pill: "New video",
+    h1: "New<br>video<br>is live",
+    visit: `                    Watch it now&mdash;<br>
+                    <a href="${watch}" target="_blank" style="color:#ffffff;text-decoration:underline;">on YouTube</a>
+`,
+    utm: UTM,
+  })}
+    <!-- ===================== VIDEO ===================== -->
+    <tr>
+      <td class="px" style="padding:30px 30px 0 30px;">
+        <a href="${watch}" target="_blank"><img class="fluid" src="${thumb}" width="540" alt="${esc(v.title)}" style="display:block;width:100%;max-width:540px;height:auto;border-radius:20px;"></a>
+      </td>
+    </tr>
+    <tr>
+      <td class="px font" style="padding:24px 30px 0 30px;font-size:12px;line-height:14px;letter-spacing:2px;text-transform:uppercase;color:${O};font-weight:700;">Latest on the channel</td>
+    </tr>
+    <tr>
+      <td class="px font" style="padding:8px 30px 0 30px;font-size:28px;line-height:31px;letter-spacing:-.9px;font-weight:500;color:#ffffff;">${esc(v.title)}</td>
+    </tr>
+    <tr>
+      <td class="px font" style="padding:12px 30px 0 30px;font-size:15px;line-height:23px;color:#d6d6d6;">${blurb}</td>
+    </tr>
+    <tr>
+      <td class="px" style="padding:24px 30px 0 30px;">
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+          <tr>
+            <td align="center" bgcolor="${O}" style="background:${O};border-radius:16px;">
+              <a class="font link-hover" href="${watch}" target="_blank" style="display:block;padding:18px 10px;font-size:16px;line-height:18px;font-weight:700;color:#ffffff;">Watch the Video &rarr;</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td class="px" style="padding:0;font-size:0;line-height:0;" height="26">&nbsp;</td>
+    </tr>
+${emailSendCard("Get the Free Resources", `${SITE}${pagePath}${UTM}`)}
+    <!-- ===================== EXPLORE ALL ===================== -->
+    <tr>
+      <td class="px" style="padding:34px 30px 0 30px;">
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+          <tr>
+            <td align="center" bgcolor="${O}" style="background:${O};border-radius:16px;">
+              <a class="font link-hover" href="${YT_CHANNEL}" target="_blank" style="display:block;padding:18px 10px;font-size:16px;line-height:18px;font-weight:700;color:#ffffff;">Explore All on YouTube &rarr;</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+${emailBottom({ unsubscribeUrl: unsubUrl, note: "You received this email because you subscribed to the channel and signed up on klarus.io.", utm: UTM })}
+  </table>
+  <!--[if mso]></td></tr></table><![endif]-->
+
+</td></tr>
+</table>
+</body>
+</html>`;
+}
+
+export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * Announces each not-yet-announced video to every active subscriber, once.
+ * Announces each not-yet-announced channel video to every active subscriber, once.
  * The first ever run only records the existing videos (baseline) so old videos are never blasted out.
  * Sends are rate-limited (Graph allows ~30 mails/min per mailbox) and resume on the next run if time runs out.
+ * (Repeat sends at +24h and +3 days belong to the admin "Send New Video email" button, see _campaign.ts.)
  */
 export async function runAnnouncements(budgetMs = 50_000): Promise<{ videos: number; sent: number; failed: number; pending: boolean; note?: string }> {
   const started = Date.now();
@@ -91,6 +151,8 @@ export async function runAnnouncements(budgetMs = 50_000): Promise<{ videos: num
   let sent = 0, failed = 0, outOfTime = false;
 
   for (const pv of pending) {
+    const fv = feed.find((x) => x.id === pv.video_id);
+    const thumb = await pickThumb(pv.video_id);
     const doneR = await sb(`announcement_sends?select=email&video_id=eq.${encodeURIComponent(pv.video_id)}`);
     const done = new Set(Array.isArray(doneR.json) ? (doneR.json as { email: string }[]).map((x) => x.email) : []);
     const todo = subs.filter((e) => !done.has(e));
@@ -101,7 +163,7 @@ export async function runAnnouncements(budgetMs = 50_000): Promise<{ videos: num
       if (!claim.ok || !Array.isArray(claim.json) || claim.json.length === 0) continue;
       const unsub = unsubscribeUrl(email);
       try {
-        await sendGraphMail({ to: email, subject: `New video: ${pv.title}`, html: announcementHtml({ id: pv.video_id, title: pv.title, published: pv.published_at }, unsub), unsubscribeUrl: unsub, token });
+        await sendGraphMail({ to: email, subject: `New video: ${pv.title}`, html: announcementHtml({ id: pv.video_id, title: pv.title, published: pv.published_at, description: fv?.description }, unsub, thumb, RESOURCE_PAGES.find((p) => p.videoId === pv.video_id)?.path), unsubscribeUrl: unsub, token });
         sent++;
         await sleep(2200);
       } catch (err) {

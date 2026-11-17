@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 type Entry = { entry_id: string; name: string; email: string; resource: string; resource_title: string | null; created_at: string };
 
 // Admin dashboard: sign in with the admin Google account, view, filter, export and delete entries.
-type MailInfo = { configured: boolean; connected: boolean; account: string | null; subscribers: { active: number; unsubscribed: number } };
+type PageOpt = { slug: string; name: string; path: string; videoId: string; title: string; autoAnnounced: boolean };
+type Campaign = { id: string; page_name: string; title: string; wave_done: number; next_wave_at: string | null; status: string; created_at: string };
+type MailInfo = { configured: boolean; connected: boolean; account: string | null; subscribers: { active: number; unsubscribed: number }; pages?: PageOpt[]; campaigns?: Campaign[] };
 const MAIL_MESSAGES: Record<string, string> = {
     connected: "Mailbox connected. You can now send a test email.",
     notconfigured: "Add MS_CLIENT_ID, MS_TENANT_ID and MS_CLIENT_SECRET in Vercel first, then redeploy.",
@@ -21,13 +23,60 @@ function MailPanel() {
     useEffect(() => {
         fetch("/api/admin/mail").then((r) => r.json()).then(setInfo).catch(() => {});
     }, []);
-    const act = async (action: "test" | "announce") => {
+    const [pick, setPick] = useState(false);
+    const [slug, setSlug] = useState("");
+    const reload = () => fetch("/api/admin/mail").then((r) => r.json()).then(setInfo).catch(() => {});
+    const post = (body: Record<string, unknown>) => fetch("/api/admin/mail", { method: "POST", headers: { "Content-Type": "application/json", "X-Requested-With": "klarus" }, body: JSON.stringify(body) });
+    const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString() : "");
+    const sendNewVideo = async () => {
+        const page = info?.pages?.find((p) => p.slug === slug);
+        if (!page || !info) return;
+        const n = info.subscribers.active;
+        const warn = page.autoAnnounced ? "\n\nNote: this video was already announced to subscribers by the automatic check." : "";
+        if (!window.confirm(`Send "${page.title}" to ${n} subscriber${n === 1 ? "" : "s"} now?\n\nThe same email goes out again after 24 hours, and once more 3 days after that.${warn}`)) return;
+        setBusy(true);
+        setMsg("Sending...");
+        try {
+            let r = await post({ action: "campaign-start", slug });
+            let j = await r.json();
+            if (!r.ok) throw new Error(j.error === "already_running" ? "This page already has a campaign running. Cancel it below first." : j.error || String(r.status));
+            let sent = j.sent || 0;
+            let guard = 0;
+            while (j.pending && guard++ < 40) {
+                setMsg(`Sending... ${sent} sent so far`);
+                r = await post({ action: "campaign-run" });
+                j = await r.json();
+                if (!r.ok) break;
+                sent += j.sent || 0;
+            }
+            setMsg(`Done. Round 1 sent to ${sent} subscriber${sent === 1 ? "" : "s"}. Round 2 follows in 24 hours, round 3 three days after that.`);
+            setPick(false);
+            reload();
+        } catch (e) {
+            setMsg(`Failed: ${(e as Error).message}`);
+        }
+        setBusy(false);
+    };
+    const testNewVideo = async () => {
+        setBusy(true);
+        setMsg("");
+        const r = await post({ action: "campaign-test", slug });
+        const j = await r.json().catch(() => ({}));
+        setMsg(r.ok ? `Test email sent to ${j.to}.` : `Failed: ${j.error || r.status}`);
+        setBusy(false);
+    };
+    const cancel = async (id: string) => {
+        if (!window.confirm("Cancel the remaining rounds of this campaign?")) return;
+        await post({ action: "campaign-cancel", id });
+        reload();
+    };
+    const act = async (action: "test" | "test-video" | "announce") => {
         setBusy(true);
         setMsg("");
         try {
             const r = await fetch("/api/admin/mail", { method: "POST", headers: { "Content-Type": "application/json", "X-Requested-With": "klarus" }, body: JSON.stringify({ action }) });
             const j = await r.json();
-            setMsg(r.ok ? (action === "test" ? `Test email sent to ${j.to}.` : `Announcements: ${j.note || `${j.sent} sent, ${j.failed} failed${j.pending ? " (more pending)" : ""}`}.`) : `Failed: ${j.error || r.status}${j.detail ? ` (${j.detail})` : ""}`);
+            setMsg(r.ok ? (action === "test" || action === "test-video" ? `Test email sent to ${j.to}.` : `Announcements: ${j.note || (j.sent || j.failed ? `${j.sent} sent, ${j.failed} failed${j.pending ? ", more pending" : ""}` : "no new videos found")}.`) : `Failed: ${j.error || r.status}${j.detail ? ` (${j.detail})` : ""}`);
         } catch {
             setMsg("Request failed.");
         }
@@ -43,9 +92,63 @@ function MailPanel() {
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                 <a href="/api/mail/connect" style={{ ...btn, textDecoration: "none" }}>{info?.connected ? "Reconnect mailbox" : "Connect mailbox"}</a>
-                <button type="button" style={btn} disabled={busy || !info?.connected} onClick={() => act("test")}>Send test email to me</button>
+                <button type="button" style={btn} disabled={busy || !info?.connected} onClick={() => act("test")}>Send welcome test to me</button>
+                <button type="button" style={{ ...btn, background: "#FF5A1F" }} disabled={busy || !info?.connected} onClick={() => setPick((v) => !v)}>Send New Video email</button>
                 <button type="button" style={btn} disabled={busy || !info?.connected} onClick={() => act("announce")}>Check for new videos now</button>
             </div>
+            {pick ? (
+                <div style={{ marginTop: 16, padding: 16, background: "#fafafa", border: "1px solid #eee", borderRadius: 12 }}>
+                    <strong>Which page's video do you want to send?</strong>
+                    <div style={{ display: "grid", gap: 8, margin: "12px 0" }}>
+                        {(info?.pages || []).map((p) => (
+                            <label key={p.slug} style={{ display: "flex", alignItems: "center", gap: 12, padding: 10, border: `2px solid ${slug === p.slug ? "#FF5A1F" : "#e5e5e5"}`, borderRadius: 10, background: "#fff", cursor: "pointer" }}>
+                                <input type="radio" name="nv-page" checked={slug === p.slug} onChange={() => setSlug(p.slug)} />
+                                <img src={`https://i.ytimg.com/vi/${p.videoId}/mqdefault.jpg`} alt="" width={96} height={54} style={{ borderRadius: 6, objectFit: "cover" }} />
+                                <span>
+                                    <strong>{p.name}</strong>
+                                    <br />
+                                    <span style={{ fontSize: 13, opacity: 0.75 }}>{p.title}</span>
+                                    {p.autoAnnounced ? <span style={{ fontSize: 12, color: "#b45309" }}> (already announced automatically)</span> : null}
+                                </span>
+                            </label>
+                        ))}
+                    </div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                        <button type="button" style={btn} disabled={busy || !slug} onClick={testNewVideo}>Send me a test</button>
+                        <button type="button" style={{ ...btn, background: "#FF5A1F" }} disabled={busy || !slug} onClick={sendNewVideo}>
+                            Send to {info?.subscribers.active ?? 0} subscribers
+                        </button>
+                    </div>
+                    <p style={{ fontSize: 13, opacity: 0.7, margin: "10px 0 0" }}>Each send repeats automatically: right now, again after 24 hours, then again 3 days later. People who unsubscribe are skipped.</p>
+                </div>
+            ) : null}
+            {info?.campaigns?.length ? (
+                <div style={{ marginTop: 16, overflowX: "auto" }}>
+                    <strong>New video emails</strong>
+                    <table style={{ width: "100%", borderCollapse: "collapse", marginTop: 8, fontSize: 14 }}>
+                        <thead>
+                            <tr style={{ textAlign: "left", borderBottom: "1px solid #ddd" }}>
+                                <th style={{ padding: 6 }}>Page</th>
+                                <th style={{ padding: 6 }}>Started</th>
+                                <th style={{ padding: 6 }}>Progress</th>
+                                <th style={{ padding: 6 }}>Next send</th>
+                                <th />
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {info.campaigns.map((c) => (
+                                <tr key={c.id} style={{ borderBottom: "1px solid #eee" }}>
+                                    <td style={{ padding: 6 }}>{c.page_name}</td>
+                                    <td style={{ padding: 6 }}>{when(c.created_at)}</td>
+                                    <td style={{ padding: 6 }}>{c.status === "cancelled" ? "Cancelled" : c.status === "done" ? "Done (3 of 3)" : `Round ${c.wave_done} of 3`}</td>
+                                    <td style={{ padding: 6 }}>{c.status === "active" ? (c.wave_done === 0 ? "Now" : when(c.next_wave_at)) : ""}</td>
+                                    <td style={{ padding: 6 }}>{c.status === "active" ? <button type="button" onClick={() => cancel(c.id)} style={{ border: 0, background: "none", color: "#b91c1c", cursor: "pointer" }}>Cancel</button> : null}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            ) : null}
             {msg ? <p style={{ margin: "12px 0 0" }}>{msg}</p> : null}
         </section>
     );
