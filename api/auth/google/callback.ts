@@ -1,5 +1,6 @@
 // Step 2: Google redirects here with ?code. We exchange it server-side, check the subscription, then forget the token.
 import crypto from "node:crypto";
+import { sendWelcomeOnce } from "../../_mail.js";
 import {
   ADMIN_EMAIL, ADMIN_TTL, CHANNEL_ID, REDIRECT_URI, SUB_TTL, clearCookie, cookie, noStore, now, parseCookies,
   randomId, recordEntry, safePath, sign, verify, type Req, type Res,
@@ -88,6 +89,7 @@ export default async function handler(req: Req, res: Res) {
       if (!email) return back("error", st.r);
       res.setHeader("Set-Cookie", [clearCookie("kl_oauth"), cookie("kl_sub", sign({ s: randomId(12), e: email, n: name, exp: now() + SUB_TTL }), SUB_TTL)]);
       if (st.res) await recordEntry(email, name, st.res, st.t || "");
+      await sendWelcomeOnce(email, name); // first verification only; skipped if already sent or unsubscribed
     }
     return back(result, st.r);
   } catch {
