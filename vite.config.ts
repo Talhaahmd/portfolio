@@ -88,12 +88,56 @@ function seoFiles(siteUrl: string, env: Record<string, string>, dates: ReturnTyp
   };
 }
 
+// DEV ONLY: stands in for the /api functions so the subscribe gate can be tried on localhost.
+// The real Google OAuth only works on the deployed site (its redirect URI is https://www.klarus.io).
+function devGateMock(): Plugin {
+  const entries = new Set<string>();
+  return {
+    name: "dev-gate-mock",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = new URL(req.url || "/", "http://localhost");
+        const verified = (req.headers.cookie || "").includes("kl_sub=dev");
+        if (url.pathname === "/api/session") {
+          res.setHeader("Content-Type", "application/json");
+          return res.end(JSON.stringify({ verified }));
+        }
+        if (url.pathname === "/api/auth/google/start") {
+          res.setHeader("Set-Cookie", "kl_sub=dev; Path=/; Max-Age=2592000; SameSite=Lax");
+          res.statusCode = 302;
+          res.setHeader("Location", (url.searchParams.get("return") || "/") + "?yt=verified");
+          return res.end();
+        }
+        if (url.pathname === "/api/entry" && req.method === "POST") {
+          let body = "";
+          req.on("data", (c) => (body += c));
+          req.on("end", () => {
+            res.setHeader("Content-Type", "application/json");
+            if (!verified) {
+              res.statusCode = 401;
+              return res.end('{"error":"not_verified"}');
+            }
+            const b = JSON.parse(body || "{}");
+            const key = `${String(b.email).toLowerCase()}|${b.resource}`;
+            const dup = entries.has(key);
+            entries.add(key);
+            res.end(JSON.stringify({ entryId: "KL-DEVTEST" + entries.size, duplicate: dup }));
+          });
+          return;
+        }
+        next();
+      });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const dates = pageDates();
   const siteUrl = (env.VITE_SITE_URL || "https://www.klarus.io").replace(/\/$/, "");
   return {
-    plugins: [react(), seoFiles(siteUrl, env, dates)],
+    plugins: [react(), seoFiles(siteUrl, env, dates), devGateMock()],
     define: { __PAGE_DATES__: JSON.stringify(dates) },
     build: {
       rollupOptions: {
