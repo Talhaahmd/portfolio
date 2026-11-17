@@ -24,3 +24,8 @@
 .kg-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .kg-modal code{padding:2px 6px;border-radius:6px;background:#f1f1f1;font-size:13px}
 .kg-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:100001;max-width:calc(100vw - 32px);padding:13px 18px;border-radius:14px;background:#111;color:#fff;font-size:14px;box-shadow:0 12px 36px rgba(0,0,0,.3)}
+
+.kg-hero{position:relative;margin:-30px -28px 18px;height:180px;overflow:hidden;border-radius:22px 22px 0 0;background:#ff5a1f}
+.kg-hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:right bottom}
+.kg-hero__tag{position:absolute;left:22px;top:22px;padding:7px 14px;border-radius:999px;background:#000;color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em}
+@media (max-width:480px){.kg-modal{padding:26px 20px 22px}.kg-hero{margin:-26px -20px 16px;height:150px}}

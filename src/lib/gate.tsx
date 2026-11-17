@@ -169,10 +169,14 @@ function GateModal({ state, onClose }: { state: { step: Step; res: GateResource 
 
         {step === "subscribe" && (
           <>
-            <span className="kg-badge">Subscribers only</span>
-            <h2 id="kg-title">This is exclusive for subscribers</h2>
+            <div className="kg-hero">
+              <img src="/assets/gate/portrait.jpg" alt="Talha, host of Talha Speaks AI" width={460} height={180} />
+              <span className="kg-hero__tag">100% free</span>
+            </div>
+            <h2 id="kg-title">Everything here is free</h2>
             <p className="kg-lead">
-              {res ? <>To unlock <strong>{res.title}</strong>, subscribe to the channel, then verify.</> : "Subscribe to the channel, then verify to unlock every resource."} It is free and takes a minute.
+              All my resources are free. You only need to subscribe to the channel to unlock them. No payment, no account and nothing to buy.
+              {res ? <> You are unlocking <strong>{res.title}</strong>.</> : null}
             </p>
             {notice ? <p className="kg-notice">{notice}</p> : null}
             <div className="kg-channel">
@@ -199,7 +203,7 @@ function GateModal({ state, onClose }: { state: { step: Step; res: GateResource 
         {step === "done" && (
           <>
             <span className="kg-badge kg-badge--ok">Subscription verified</span>
-            <h2 id="kg-title">{res ? "You are in" : "Thanks for subscribing"}</h2>
+            <h2 id="kg-title">{res ? "You are in. It is all yours." : "Thanks for subscribing"}</h2>
             <p className="kg-lead">{res ? <>Click <strong>{res.title}</strong> again to use it.</> : "Go back to any resource and use it."}</p>
             <button type="button" className="kg-btn kg-btn--dark" onClick={onClose}>
               Continue
