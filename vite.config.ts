@@ -131,7 +131,7 @@ function devGateMock(): Plugin {
               return res.end('{"error":"not_verified"}');
             }
             const b = JSON.parse(body || "{}");
-            const key = `${String(b.email).toLowerCase()}|${b.resource}`;
+            const key = `dev@example.com|${b.resource}`;
             const dup = entries.has(key);
             entries.add(key);
             res.end(JSON.stringify({ entryId: "KL-DEVTEST" + entries.size, duplicate: dup }));

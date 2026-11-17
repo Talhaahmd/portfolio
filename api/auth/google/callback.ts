@@ -2,7 +2,7 @@
 import crypto from "node:crypto";
 import {
   ADMIN_EMAIL, ADMIN_TTL, CHANNEL_ID, REDIRECT_URI, SUB_TTL, clearCookie, cookie, noStore, now, parseCookies,
-  randomId, safePath, sign, verify, type Req, type Res,
+  randomId, recordEntry, safePath, sign, verify, type Req, type Res,
 } from "../../_lib.js";
 
 type Result = "verified" | "notsub" | "private" | "denied" | "error";
@@ -36,7 +36,7 @@ export default async function handler(req: Req, res: Res) {
   noStore(res);
   const q = req.query || {};
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
-  const st = verify<{ n: string; m: string; r: string }>(parseCookies(req).kl_oauth);
+  const st = verify<{ n: string; m: string; r: string; res?: string; t?: string }>(parseCookies(req).kl_oauth);
   const back = (result: string, path = "/") => {
     const sep = path.includes("?") ? "&" : "?";
     res.setHeader("Location", `${safePath(path)}${sep}yt=${result}`);
@@ -81,7 +81,13 @@ export default async function handler(req: Req, res: Res) {
     const result = await isSubscribed(tok.access_token);
     // The access token is never stored or sent to the browser; it is dropped when this function ends.
     if (result === "verified") {
-      res.setHeader("Set-Cookie", [clearCookie("kl_oauth"), cookie("kl_sub", sign({ s: randomId(12), exp: now() + SUB_TTL }), SUB_TTL)]);
+      // Identity comes straight from Google's token response (no form). Kept only in the signed, HttpOnly cookie.
+      const c = tok.id_token ? JSON.parse(Buffer.from(tok.id_token.split(".")[1], "base64url").toString("utf8")) : {};
+      const email = c.email_verified ? String(c.email || "").toLowerCase() : "";
+      const name = String(c.name || c.given_name || email.split("@")[0] || "Subscriber").slice(0, 80);
+      if (!email) return back("error", st.r);
+      res.setHeader("Set-Cookie", [clearCookie("kl_oauth"), cookie("kl_sub", sign({ s: randomId(12), e: email, n: name, exp: now() + SUB_TTL }), SUB_TTL)]);
+      if (st.res) await recordEntry(email, name, st.res, st.t || "");
     }
     return back(result, st.r);
   } catch {

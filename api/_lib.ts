@@ -135,3 +135,20 @@ export async function sb(path: string, init: { method?: string; body?: unknown; 
   }
   return { ok: r.ok, status: r.status, json };
 }
+
+/** Inserts one entry per (email, resource). Returns the entry ID (the original one when it already exists). */
+export async function recordEntry(email: string, name: string, resource: string, title: string): Promise<{ entryId: string; duplicate: boolean } | null> {
+  const entryId = newEntryId();
+  const ins = await sb("giveaway_entries", {
+    method: "POST",
+    prefer: "return=representation",
+    body: { entry_id: entryId, email, name, resource, resource_title: title || null },
+  });
+  if (ins.ok) return { entryId, duplicate: false };
+  if (ins.status === 409) {
+    const ex = await sb(`giveaway_entries?select=entry_id&email=eq.${encodeURIComponent(email)}&resource=eq.${encodeURIComponent(resource)}&limit=1`);
+    const id = Array.isArray(ex.json) && (ex.json[0] as { entry_id?: string })?.entry_id;
+    return { entryId: id || entryId, duplicate: true };
+  }
+  return null;
+}
