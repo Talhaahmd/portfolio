@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { CATEGORIES, TEMPLATES, type EmailTemplate } from "./templates";
+import { TEMPLATES, type EmailTemplate } from "./templates";
 import "./email-marketing.css";
 
 // Hero images are hosted with the site. Previews load them from the current origin; copied HTML points at the live site so it works anywhere.
@@ -112,11 +112,6 @@ function PreviewModal({ template, onClose, onCopy, copied, startView = "desktop"
                         </button>
                     </div>
                 </div>
-                <div className="em-modal__meta">
-                    <span><b>Subject</b> {template.subject}</span>
-                    <span><b>Preheader</b> {template.preheader}</span>
-                    <span><b>Tip</b> {template.tip}</span>
-                </div>
                 <div className="em-modal__stage">
                     {view === "code" ? (
                         <textarea
@@ -138,12 +133,11 @@ function PreviewModal({ template, onClose, onCopy, copied, startView = "desktop"
 }
 
 export default function EmailTemplateGallery() {
-    const [filter, setFilter] = useState("All");
     const [open, setOpen] = useState<{ t: EmailTemplate; view: View } | null>(null);
     const [copiedId, setCopiedId] = useState<string | null>(null);
     const timer = useRef<number>(0);
 
-    const list = filter === "All" ? TEMPLATES : TEMPLATES.filter((t) => t.category === filter);
+    const list = TEMPLATES;
 
     const copy = async (t: EmailTemplate) => {
         if (await copyText(t.build(PUBLIC_BASE))) {
@@ -165,26 +159,6 @@ export default function EmailTemplateGallery() {
                     <p className="em-lead">
                         Every template is mobile-optimized HTML built with tables and inline styles, so it renders in Gmail, Outlook and Apple Mail. Click <strong>Copy HTML</strong>, paste it into your email tool, then swap in your own text, links and images.
                     </p>
-                    <ul className="em-notes">
-                        <li>
-                            Placeholders: company <code>Your Company</code>, email <code>yourcompany@company.com</code>, domain <code>company.com</code>.
-                        </li>
-                        <li>
-                            Merge tags like <code>{"{{unsubscribe_url}}"}</code> and <code>{"{{first_name}}"}</code> work in most tools. Rename them to match yours.
-                        </li>
-                        <li>
-                            Hero images are custom-made for these templates and hosted on this site, so the HTML works as soon as you paste it. Product photos come from <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a> (free to use). Swap both for your own before sending.
-                        </li>
-                    </ul>
-                </div>
-
-                <div className="em-filters" role="group" aria-label="Filter templates by category">
-                    {CATEGORIES.map((c) => (
-                        <button key={c} type="button" className="em-chip" aria-pressed={filter === c} onClick={() => setFilter(c)}>
-                            {c}
-                            <span>{c === "All" ? TEMPLATES.length : TEMPLATES.filter((t) => t.category === c).length}</span>
-                        </button>
-                    ))}
                 </div>
 
                 <div className="em-grid">
@@ -197,9 +171,6 @@ export default function EmailTemplateGallery() {
                             <div className="em-card__body">
                                 <span className="em-tag">{t.category}</span>
                                 <h3>{t.name}</h3>
-                                <p>{t.description}</p>
-                                <p className="em-card__meta"><b>Subject</b> {t.subject}</p>
-                                <p className="em-card__meta"><b>Best for</b> {t.bestFor}</p>
                                 <div className="em-card__actions">
                                     <button type="button" className="em-btn em-btn--primary" onClick={() => copy(t)}>
                                         {copiedId === t.id ? "Copied!" : "Copy HTML"}
