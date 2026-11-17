@@ -101,7 +101,7 @@
   "rewrites": [
     {
       "source": "/admin/entries",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
