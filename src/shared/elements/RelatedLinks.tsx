@@ -11,7 +11,7 @@ const ALL = [
   { to: "/claude-skills", img: thumb("V9xPG7KTbbI"), title: "Claude Skills for Freelancers" },
   { to: "/ai-websites", img: thumb("z9LbYi_YeOU"), title: "AI Websites" },
   { to: "/lead-generation", img: thumb("hSNBZ6rMn6o"), title: "Lead Generation" },
-  { to: "/email-marketing", img: thumb("z9LbYi_YeOU"), title: "Email Marketing" },
+  { to: "/email-marketing", img: thumb("5BzJjlostn8"), title: "Email Marketing" },
 ];
 
 // "Keep exploring" cards: the other resource pages (current page excluded).

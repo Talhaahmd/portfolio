@@ -3,6 +3,7 @@ import { itemListSchema } from "@/seo/site";
 import RelatedLinks from "@/shared/elements/RelatedLinks";
 import ResourcesHero from "@/shared/sections/resources/ResourcesHero";
 import VideoSection from "@/shared/sections/resources/VideoSection";
+import EmailResources from "@/shared/sections/email-marketing/EmailResources";
 import EmailTemplateGallery from "@/shared/sections/email-marketing/EmailTemplateGallery";
 import { TEMPLATES } from "@/shared/sections/email-marketing/templates";
 
@@ -20,16 +21,17 @@ export default function EmailMarketingPage() {
         description="Everything you need to turn email into a lead engine: build a list with a lead magnet, write and refine every campaign with Claude skills, then launch fast with 24 mobile-optimized HTML email templates you can copy in one click."
       />
       <VideoSection
-        videoId="z9LbYi_YeOU"
+        videoId="5BzJjlostn8"
         tag="Full YouTube Guide"
-        title="Watch the full email marketing walkthrough"
-        text="A step-by-step video on building your list, writing emails that get opened, and using Claude skills and templates to ship campaigns in minutes."
+        title="Get UNLIMITED Leads for Cold Email With This Claude Skill"
+        text="Watch how to use a free Claude skill to find and organize unlimited B2B leads for cold email, then write the emails and send them with ready-made templates."
         bullets={[
-          "Generate leads with a simple lead magnet and welcome sequence",
-          "Use Claude skills to draft, improve and test your copy",
-          "Copy a template, swap your content and send",
+          "Generate unlimited B2B leads with a free Claude skill",
+          "Turn the lead list into personalized cold emails with Claude",
+          "Copy a ready-made template below and send it in minutes",
         ]}
       />
+      <EmailResources />
       <EmailTemplateGallery />
       <RelatedLinks />
     </>

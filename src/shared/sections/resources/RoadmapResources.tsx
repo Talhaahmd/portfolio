@@ -23,10 +23,10 @@ const DIAMOND_SVG = (
     </svg>
 );
 
-const DRIVE_URL =
+export const DRIVE_URL =
     "https://drive.google.com/file/d/1t7b0ExP0loxUw5dpWNz7440wJpT4mpXM/view?usp=sharing";
 
-type Resource = {
+export type Resource = {
     number: string;
     title: string;
     description: string;
@@ -36,6 +36,8 @@ type Resource = {
     label: string;
     img: string;
     imgLg: string;
+    /** Gate id for subscriber-only items (overrides the roadmap default) */
+    gateId?: string;
 };
 
 // Downloads, repos and the jobs channel are subscriber-only. The community and social profiles stay free.
@@ -192,10 +194,10 @@ export const RESOURCES: Resource[] = [
     },
 ];
 
-function ResourceList({ items }: { items: Resource[] }) {
+export function ResourceList({ items, topPad = true }: { items: Resource[]; topPad?: boolean }) {
     return (
         <>
-                <div className="row pt-120">
+                <div className={`row ${topPad ? "pt-120" : "pt-60"}`}>
                     <div className="col-12">
                         {items.map((r) => {
                             const inner = (
@@ -231,8 +233,8 @@ function ResourceList({ items }: { items: Resource[] }) {
                                         <Link to={r.href} className="card-award-link">
                                             {inner}
                                         </Link>
-                                    ) : GATED.has(r.number) ? (
-                                        <GatedLink href={r.href} className="card-award-link" gate={{ id: `roadmap:${r.number}`, title: r.title }}>
+                                    ) : r.gateId || GATED.has(r.number) ? (
+                                        <GatedLink href={r.href} className="card-award-link" gate={{ id: r.gateId || `roadmap:${r.number}`, title: r.title }}>
                                             {inner}
                                         </GatedLink>
                                     ) : (
