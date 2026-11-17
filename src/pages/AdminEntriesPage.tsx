@@ -3,6 +3,54 @@ import { useEffect, useMemo, useState } from "react";
 type Entry = { entry_id: string; name: string; email: string; resource: string; resource_title: string | null; created_at: string };
 
 // Admin dashboard: sign in with the admin Google account, view, filter, export and delete entries.
+type MailInfo = { configured: boolean; connected: boolean; account: string | null; subscribers: { active: number; unsubscribed: number } };
+const MAIL_MESSAGES: Record<string, string> = {
+    connected: "Mailbox connected. You can now send a test email.",
+    notconfigured: "Add MS_CLIENT_ID, MS_TENANT_ID and MS_CLIENT_SECRET in Vercel first, then redeploy.",
+    wrongaccount: "You signed in with a different Microsoft account. Sign in as the sender mailbox.",
+    denied: "Microsoft sign-in was cancelled or refused.",
+    state: "Security check failed. Please try again.",
+    tokenfail: "Microsoft did not return a refresh token. Check the app permissions (offline_access, Mail.Send) and try again.",
+    error: "Something went wrong connecting the mailbox.",
+};
+
+function MailPanel() {
+    const [info, setInfo] = useState<MailInfo | null>(null);
+    const [msg, setMsg] = useState(MAIL_MESSAGES[new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("mail") || ""] || "");
+    const [busy, setBusy] = useState(false);
+    useEffect(() => {
+        fetch("/api/admin/mail").then((r) => r.json()).then(setInfo).catch(() => {});
+    }, []);
+    const act = async (action: "test" | "announce") => {
+        setBusy(true);
+        setMsg("");
+        try {
+            const r = await fetch("/api/admin/mail", { method: "POST", headers: { "Content-Type": "application/json", "X-Requested-With": "klarus" }, body: JSON.stringify({ action }) });
+            const j = await r.json();
+            setMsg(r.ok ? (action === "test" ? `Test email sent to ${j.to}.` : `Announcements: ${j.note || `${j.sent} sent, ${j.failed} failed${j.pending ? " (more pending)" : ""}`}.`) : `Failed: ${j.error || r.status}${j.detail ? ` (${j.detail})` : ""}`);
+        } catch {
+            setMsg("Request failed.");
+        }
+        setBusy(false);
+    };
+    const btn = { padding: "10px 16px", background: "#111", color: "#fff", borderRadius: 10, border: 0, cursor: "pointer" } as const;
+    return (
+        <section style={{ border: "1px solid #ddd", borderRadius: 14, padding: 18, marginBottom: 24 }}>
+            <h2 style={{ fontSize: 20, margin: "0 0 8px" }}>Email (Microsoft 365)</h2>
+            <p style={{ margin: "0 0 12px", opacity: 0.8 }}>
+                {!info ? "Loading..." : !info.configured ? "Not configured: add the MS_* variables in Vercel." : info.connected ? `Connected as ${info.account}.` : "Configured, but the mailbox is not connected yet."}
+                {info ? ` Subscribers: ${info.subscribers.active} active, ${info.subscribers.unsubscribed} unsubscribed.` : ""}
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                <a href="/api/mail/connect" style={{ ...btn, textDecoration: "none" }}>{info?.connected ? "Reconnect mailbox" : "Connect mailbox"}</a>
+                <button type="button" style={btn} disabled={busy || !info?.connected} onClick={() => act("test")}>Send test email to me</button>
+                <button type="button" style={btn} disabled={busy || !info?.connected} onClick={() => act("announce")}>Check for new videos now</button>
+            </div>
+            {msg ? <p style={{ margin: "12px 0 0" }}>{msg}</p> : null}
+        </section>
+    );
+}
+
 export default function AdminEntriesPage() {
     const [state, setState] = useState<"loading" | "signin" | "ready" | "error">("loading");
     const [rows, setRows] = useState<Entry[]>([]);
@@ -57,6 +105,7 @@ export default function AdminEntriesPage() {
             )}
             {state === "ready" && (
                 <>
+                    <MailPanel />
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 16, alignItems: "center" }}>
                         <input placeholder="Search name, email or ID" value={q} onChange={(e) => setQ(e.target.value)} style={{ padding: "10px 14px", border: "1px solid #ccc", borderRadius: 10, minWidth: 240 }} />
                         <select value={res} onChange={(e) => setRes(e.target.value)} style={{ padding: "10px 14px", border: "1px solid #ccc", borderRadius: 10 }}>

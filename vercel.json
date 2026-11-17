@@ -103,5 +103,19 @@
       "source": "/admin/entries",
       "destination": "/"
     }
-  ]
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/announce",
+      "schedule": "0 14 * * *"
+    }
+  ],
+  "functions": {
+    "api/cron/announce.ts": {
+      "maxDuration": 60
+    },
+    "api/admin/mail.ts": {
+      "maxDuration": 60
+    }
+  }
 }

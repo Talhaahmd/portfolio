@@ -35,7 +35,11 @@ const cell = (t: string) => `<td class="stack" width="50%" valign="top" style="w
 const pair = (a: string, b: string) => `<tr>${cell(a)}${cell(b)}</tr>`;
 const li = (t: string) => `<tr><td class="font" style="padding:11px 0 10px 0;border-bottom:1px solid #0b0b0b;font-size:14px;line-height:19px;color:#0b0b0b;">${t}</td></tr>`;
 
-export function welcomeHtml(unsubscribeUrl: string): string {
+export function welcomeHtml(unsubscribeUrl: string, entry?: { id: string; title: string }): string {
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const confirmation = entry
+    ? `<tr><td class="px" style="padding:26px 30px 0 30px;"><table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td class="font" style="border:1px solid ${O};border-radius:16px;padding:16px 18px;font-size:14px;line-height:21px;color:#ffffff;"><span style="color:${O};font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:12px;">Registration confirmed</span><br>You unlocked <strong>${esc(entry.title)}</strong>.<br><span style="color:#b9b9b9;">Entry ID: ${esc(entry.id)}</span></td></tr></table></td></tr>`
+    : "";
   return `<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
@@ -145,6 +149,7 @@ export function welcomeHtml(unsubscribeUrl: string): string {
       </td>
     </tr>
 
+    ${confirmation}
     <!-- ===================== INTRO + WHAT I'LL SEND (full width) ===================== -->
     <tr>
       <td class="px font" style="padding:30px 30px 0 30px;font-size:16px;line-height:24px;color:#ffffff;">
@@ -256,7 +261,7 @@ ${RESOURCES.map((r, i) => row(r, i) + (i < RESOURCES.length - 1 ? sep : "")).joi
       <td class="px font" align="center" style="padding:18px 30px 40px 30px;font-size:12px;line-height:18px;color:#6f6f6f;">
         Talha Speaks AI &middot; Lahore, Pakistan<br>
         You received this email because you subscribed to the channel and verified on klarus.io.
-        <a href="${unsubscribeUrl}" style="color:#9a9a9a;text-decoration:underline;">Unsubscribe</a>
+        <a href="${unsubscribeUrl}" style="color:#9a9a9a;text-decoration:underline;">Unsubscribe</a> from video announcements and updates.
       </td>
     </tr>
 
@@ -267,27 +272,4 @@ ${RESOURCES.map((r, i) => row(r, i) + (i < RESOURCES.length - 1 ? sep : "")).joi
 </table>
 </body>
 </html>`;
-}
-
-export function welcomeText(unsubscribeUrl: string): string {
-  return `Thank you for subscribing!
-
-Welcome to the channel. I help people build with AI: Claude, automation and real projects that turn into clients, products and remote jobs.
-
-What I'll send you:
-- Step-by-step Claude & AI tutorials
-- Live webinars & Q&A sessions
-- Free templates, guides & downloads
-- Automation & AI agent breakdowns
-- Remote job & freelance playbooks
-- New resource & channel updates
-
-Start with these free resources today:
-- 90 Days Roadmap: ${SITE}/90-days-roadmap
-- LinkedIn Lead Generation Guide: ${SITE}/lead-generation
-- Claude Skills for Freelancers: ${SITE}/claude-skills
-
-Talha | muhammad.talha@klarus.io | Lahore, Pakistan
-Unsubscribe: ${unsubscribeUrl}
-`;
 }
