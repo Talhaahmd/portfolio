@@ -5,7 +5,7 @@ import "./about.css";
 const STATS = [
     { count: 3, suffix: "", label: "AI mobile apps as CTO", desc: "Each one scaled past 10,000 users." },
     { count: 2, suffix: "", label: "Global tech stages", desc: "Global AI Show in Abu Dhabi (2025) and GITEX in Dubai (2026)." },
-    { count: 3, suffix: "", label: "Certifications", desc: "One IEEE certification and two VAP certifications." },
+    { count: 3, suffix: "", label: "Certifications", desc: "One IEEE, one PMI and one Global AI certification." },
 ];
 
 export default function AboutStats() {

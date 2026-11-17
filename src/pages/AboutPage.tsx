@@ -30,8 +30,8 @@ export default function AboutPage() {
               award: ["Global AI Representation, Abu Dhabi, 2025", "GITEX Exhibitor, Dubai, 2026"],
               hasCredential: [
                 { "@type": "EducationalOccupationalCredential", name: "IEEE Certification" },
-                { "@type": "EducationalOccupationalCredential", name: "VAP Certification" },
-                { "@type": "EducationalOccupationalCredential", name: "VAP Certification" },
+                { "@type": "EducationalOccupationalCredential", name: "PMI Certification" },
+                { "@type": "EducationalOccupationalCredential", name: "Global AI Certification" },
               ],
               knowsAbout: ["AI engineering", "Software development", "AI automation", "Mobile applications", "Customer success", "Claude", "n8n"],
               sameAs: Object.values(SOCIALS),

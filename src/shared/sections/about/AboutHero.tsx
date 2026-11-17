@@ -1,11 +1,9 @@
-import Marquee from "@/shared/elements/SafeMarquee";
 import RevealText from "@/shared/effects/RevealText";
 import SocialLinks from "@/shared/elements/SocialLinks";
 import Breadcrumbs from "@/shared/elements/Breadcrumbs";
 import "@/shared/elements/Breadcrumbs.css";
 import "./about.css";
 
-const CLIENTS = ["Two Pakistani banks", "Coca-Cola Pakistan", "Puma Petroleums", "Wusuq", "PetSmart", "SaaS companies", "Startups", "Enterprise teams"];
 
 export default function AboutHero() {
     return (
@@ -25,7 +23,7 @@ export default function AboutHero() {
                     </div>
                 </div>
 
-                <div className="row pt-60">
+                <div className="row pt-60 pb-60">
                     <div className="col-12">
                         <div className="ab-banner">
                             <div className="ab-banner__text">
@@ -34,16 +32,6 @@ export default function AboutHero() {
                             </div>
                             <img className="ab-banner__img" src="/assets/imgs/pages/webp-images/Hero image.webp" alt="Talha, AI engineer and founder of Talha Speaks AI" width={550} height={850} />
                         </div>
-                    </div>
-                    <div className="col-12 pt-80 pb-60" aria-label="Clients and teams Talha has worked with">
-                        <Marquee speed={40} gradient={false} pauseOnHover={false}>
-                            <div className="ab-clients">
-                                {CLIENTS.map((c) => (
-                                    <span key={c}>{c}</span>
-                                ))}
-                                <i />
-                            </div>
-                        </Marquee>
                     </div>
                 </div>
             </div>

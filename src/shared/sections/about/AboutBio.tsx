@@ -1,34 +1,37 @@
-import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 import "./about.css";
 
+const L = ({ href, children }: { href: string; children: React.ReactNode }) => (
+    <a className="ab-o" href={href} target="_blank" rel="noopener noreferrer">
+        {children}
+    </a>
+);
+
 export default function AboutBio() {
     return (
-        <section className="ab-bio pt-120 pb-60" aria-labelledby="ab-bio-title">
+        <section className="ab-bio pt-60 pb-60" aria-labelledby="ab-bio-title">
             <div className="container">
-                <div className="row g-5">
+                <div className="row g-4 g-lg-5">
                     <div className="col-lg-5">
                         <p className="ab-bio__eyebrow">Who I am</p>
                         <h2 id="ab-bio-title">
-                            <RevealText>Software engineer, AI builder, curious about what AI can really do.</RevealText>
+                            <RevealText>Software Engineer, AI Founder &amp; Entrepreneur.</RevealText>
                         </h2>
+                        <p className="ab-bio__sub">Building AI solutions that help businesses grow, automate, and scale.</p>
                     </div>
                     <div className="col-lg-6 ms-lg-auto">
                         <p>
-                            I&apos;m Talha, an AI engineer and entrepreneur from Lahore, Pakistan. I&apos;m a software engineer, AI builder, and someone who has been obsessed with figuring out what AI can actually do in the real world.
+                            I&apos;m Talha, an AI engineer and entrepreneur from Lahore, Pakistan. I spend most of my time building software, experimenting with AI, exploring new technologies, and figuring out how to turn ideas into products that solve real problems.
                         </p>
                         <p>
-                            Over the last two years I&apos;ve worked with some incredible companies and teams, building software and AI systems that solve real business problems. I&apos;ve also led three AI mobile applications as CTO, each scaling past 10,000 users.
+                            I&apos;ve led the development of three AI-powered mobile applications as CTO, each growing to over 10,000 users. I&apos;ve also worked on technology and AI initiatives for organizations across fintech, enterprise, e-commerce, and SaaS, including two Pakistani banks, <L href="https://www.coca-cola.com/pk/en">Coca-Cola Pakistan</L>, <L href="https://www.pumapakistan.com/en">Puma Petroleums</L>,{" "}
+                            <L href="https://wusuq.com/">Wusuq</L>, <L href="https://www.petsmart.com/">PetSmart</L>, <L href="https://ustahub.net/">Ustahub</L>, and <L href="https://www.housecallpro.com/">Housecall Pro</L>.
                         </p>
                         <p>
-                            My clients span fintech and enterprise, including two Pakistani banks, Coca-Cola Pakistan, Puma Petroleums, Wusuq and PetSmart, where I helped design system architectures and deliver technology that actually gets used. Beyond these, I&apos;ve collaborated with startups, SaaS companies and established businesses across North America, Europe, the Middle East and Pakistan, helping them build digital products, implement AI solutions, automate workflows and drive business growth.
+                            But building isn&apos;t the only thing I&apos;m interested in. I&apos;m equally fascinated by how technology creates opportunities, how businesses grow, and how individuals can use AI to build products, launch businesses, and create new income streams.
                         </p>
                         <p>
-                            I share what I build, along with free resources, on YouTube at{" "}
-                            <a href="https://www.youtube.com/@Talhaspeaksai" target="_blank" rel="noopener noreferrer">
-                                @Talhaspeaksai
-                            </a>
-                            . Want to work together? <Link to="/contact">Get in touch</Link>.
+                            That&apos;s also why I started <L href="https://www.youtube.com/@Talhaspeaksai">Talha Speaks AI</L>, where I share what I&apos;m building, the tools I&apos;m experimenting with, practical AI tutorials, and resources that help others put AI to work.
                         </p>
                     </div>
                 </div>
