@@ -114,6 +114,10 @@ const Footer2 = forwardRef<HTMLElement, Record<string, never>>(function Footer2(
             <div className="row align-items-end g-4">
               <div className="col-lg-10 col-md-8">
                 <span className="at-footer-copyright">Talha Speaks AI © 2026</span>
+                <nav aria-label="Legal" className="d-flex flex-wrap gap-4 text-white fz-font-md mb-2">
+                  <Link to="/privacy" className="text-decoration-underline">Privacy Policy</Link>
+                  <Link to="/terms" className="text-decoration-underline">Terms of Service</Link>
+                </nav>
                 <div className="at-title-anim overflow-hidden">
                   <h2 className="footer-2-connect-title text-white mb-0 at-title-text text-scale-anim">Let&apos;s Connect</h2>
                 </div>

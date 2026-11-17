@@ -46,6 +46,8 @@ const SITEMAP_PATHS = [
   { path: "/email-marketing", priority: "0.8" },
   { path: "/90-days-roadmap", priority: "0.8" },
   { path: "/contact", priority: "0.6" },
+  { path: "/privacy", priority: "0.3" },
+  { path: "/terms", priority: "0.3" },
 ];
 
 function seoFiles(siteUrl: string, env: Record<string, string>, dates: ReturnType<typeof pageDates>): Plugin {

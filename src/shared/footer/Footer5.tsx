@@ -74,6 +74,11 @@ export default function Footer5() {
                     </div>
 
                     <div className="at-footer-copyright-area pt-40">
+                        <nav aria-label="Legal" className="d-flex flex-wrap justify-content-center gap-4 pb-4 fz-font-md">
+                            <Link to="/privacy" className="text-decoration-underline">Privacy Policy</Link>
+                            <Link to="/terms" className="text-decoration-underline">Terms of Service</Link>
+                            <span style={{ opacity: 0.7 }}>© 2026 Talha Speaks AI</span>
+                        </nav>
 
                         <div className="row">
 
