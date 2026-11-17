@@ -29,6 +29,8 @@ const row = (r: Res, i: number) => `
           </tr>
         </table>`;
 
+const cell = (t: string) => `<td class="stack" width="50%" valign="top" style="width:50%;padding:0 12px 0 0;"><table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td width="22" valign="top" class="font" style="padding:13px 0 12px 0;border-bottom:1px solid #e7e7e7;font-size:14px;line-height:19px;font-weight:700;color:${O};">&#10003;</td><td class="font" valign="top" style="padding:13px 0 12px 0;border-bottom:1px solid #e7e7e7;font-size:14px;line-height:19px;color:#0b0b0b;">${t}</td></tr></table></td>`;
+const pair = (a: string, b: string) => `<tr>${cell(a)}${cell(b)}</tr>`;
 const li = (t: string) => `<tr><td class="font" style="padding:11px 0 10px 0;border-bottom:1px solid #0b0b0b;font-size:14px;line-height:19px;color:#0b0b0b;">${t}</td></tr>`;
 
 export function welcomeHtml(unsubscribeUrl: string): string {
@@ -141,70 +143,32 @@ export function welcomeHtml(unsubscribeUrl: string): string {
       </td>
     </tr>
 
-    <!-- ===================== INTRO + WHAT I'LL SEND ===================== -->
+    <!-- ===================== INTRO + WHAT I'LL SEND (full width) ===================== -->
     <tr>
-      <td class="px" style="padding:22px 30px 0 30px;">
-        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+      <td class="px font" style="padding:30px 30px 0 30px;font-size:16px;line-height:24px;color:#ffffff;">
+        Welcome to the channel. I help people build with AI: Claude, automation and real projects that turn into clients, products and remote jobs. Expect clear, practical lessons you can follow and use the same day.
+      </td>
+    </tr>
+    <tr>
+      <td class="px" style="padding:26px 30px 0 30px;">
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="background:#ffffff;border-radius:28px;">
           <tr>
-            <td class="stack" width="46%" valign="top" style="width:46%;">
+            <td style="padding:26px 26px 26px 26px;">
               <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td class="font" style="padding:0 0 28px 0;font-size:15px;line-height:21px;color:#ffffff;">
-                    Welcome to the channel. I help people build with AI: Claude, automation and real projects that turn into clients, products and remote jobs. Expect clear, practical lessons you can follow and use the same day.
-                  </td>
+                  <td class="card-title font" valign="top" style="font-size:30px;line-height:32px;font-weight:500;letter-spacing:-.9px;color:#0b0b0b;padding-bottom:18px;">What I&rsquo;ll Send You</td>
+                  <td align="right" valign="top"><img src="${SITE}/assets/email/arrow-sw-red.png" width="34" height="34" alt="" style="display:inline-block;"></td>
                 </tr>
               </table>
               <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
-                <tr>
-                  <td width="50%" valign="middle" align="center" style="padding:0 8px 0 0;">
-                    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
-                      <tr><td class="tile-num font" align="center" style="font-size:38px;line-height:40px;font-weight:500;letter-spacing:-1px;color:#ffffff;">Live</td></tr>
-                      <tr><td class="font" align="center" style="padding-top:6px;font-size:13px;line-height:17px;color:#ffffff;">webinars<br>&amp; Q&amp;As</td></tr>
-                    </table>
-                  </td>
-                  <td width="50%" valign="top" style="padding:0 0 0 8px;">
-                    <table class="tile" role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <td bgcolor="${O}" height="124" valign="top" style="background:${O};border-radius:22px;padding:14px 16px 16px 16px;height:124px;">
-                          <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
-                            <tr><td align="right" style="padding-bottom:14px;"><img src="${SITE}/assets/email/arrow-ne-white.png" width="30" height="30" alt="" style="display:inline-block;"></td></tr>
-                            <tr><td class="font" align="right" style="font-size:14px;line-height:18px;color:#ffffff;">First to know<br>about new drops</td></tr>
-                          </table>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
+                ${pair("Step-by-step Claude &amp; AI tutorials", "Live webinars &amp; Q&amp;A sessions")}
+                ${pair("Free templates, guides &amp; downloads", "Automation &amp; AI agent breakdowns")}
+                ${pair("Remote job &amp; freelance playbooks", "New resource &amp; channel updates")}
               </table>
-            </td>
-
-            <td class="hide-m" width="4%" style="width:4%;font-size:0;line-height:0;">&nbsp;</td>
-
-            <td class="stack stack-gap" width="50%" valign="top" style="width:50%;">
-              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="background:#ffffff;border-radius:28px;">
+              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-top:24px;">
                 <tr>
-                  <td style="padding:24px 22px 22px 22px;">
-                    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <td class="card-title font" valign="top" style="font-size:28px;line-height:30px;font-weight:500;letter-spacing:-.8px;color:#0b0b0b;padding-bottom:22px;">What I&rsquo;ll<br>Send You</td>
-                        <td align="right" valign="top"><img src="${SITE}/assets/email/arrow-sw-red.png" width="34" height="34" alt="" style="display:inline-block;"></td>
-                      </tr>
-                    </table>
-                    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
-                      ${li("Step-by-step Claude &amp; AI tutorials")}
-                      ${li("Live webinars &amp; Q&amp;A sessions")}
-                      ${li("Free templates, guides &amp; downloads")}
-                      ${li("Automation &amp; AI agent breakdowns")}
-                      ${li("Remote job &amp; freelance playbooks")}
-                      ${li("New resource &amp; channel updates")}
-                    </table>
-                    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-top:22px;">
-                      <tr>
-                        <td align="center" bgcolor="#000000" style="background:#000000;border-radius:14px;">
-                          <a class="font link-hover" href="https://www.youtube.com/@Talhaspeaksai" target="_blank" style="display:block;padding:16px 10px;font-size:15px;line-height:17px;font-weight:700;color:#ffffff;">Watch the Latest Video</a>
-                        </td>
-                      </tr>
-                    </table>
+                  <td align="center" bgcolor="${O}" style="background:${O};border-radius:14px;">
+                    <a class="font link-hover" href="https://www.youtube.com/@Talhaspeaksai" target="_blank" style="display:block;padding:16px 10px;font-size:15px;line-height:17px;font-weight:700;color:#ffffff;">Watch the Latest Video &rarr;</a>
                   </td>
                 </tr>
               </table>
