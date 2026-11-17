@@ -29,3 +29,6 @@
 .kg-hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:right bottom}
 .kg-hero__tag{position:absolute;left:22px;top:22px;padding:7px 14px;border-radius:999px;background:#000;color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em}
 @media (max-width:480px){.kg-modal{padding:26px 20px 22px}.kg-hero{margin:-26px -20px 16px;height:150px}}
+
+.kg-btn--ghost{background:transparent;color:#555;font-weight:600}
+.kg-fine a{color:inherit;text-decoration:underline}

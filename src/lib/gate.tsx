@@ -1,5 +1,6 @@
 // Subscriber gate for the resources pages: view freely, but copying / opening links needs a verified YouTube subscription.
-// Verification happens on the server (Google OAuth: youtube.readonly + basic name/email). The browser only holds a signed 30-day cookie.
+// Interim flow: subscribe on YouTube, then enter your email to unlock (stored server-side, onboarding email sent). The browser only holds a signed 30-day cookie.
+// The Google OAuth endpoints (/api/auth/google/*) are kept for when Google approves the youtube.readonly scope.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "./gate.css";
@@ -8,7 +9,7 @@ export const CHANNEL_HANDLE_URL = "https://www.youtube.com/@Talhaspeaksai";
 const SUBSCRIBE_URL = `${CHANNEL_HANDLE_URL}?sub_confirmation=1`;
 
 export type GateResource = { id: string; title: string };
-type Step = "subscribe" | "done";
+type Step = "subscribe" | "email" | "done";
 
 type Ctx = { guard: (r: GateResource, action: () => void) => void };
 const GateContext = createContext<Ctx>({ guard: (_r, action) => action() });
@@ -118,12 +119,25 @@ export function GateProvider({ children }: { children: ReactNode }) {
     [claim, showToast],
   );
 
+  const onUnlocked = useCallback((r: GateResource | null) => {
+    setVerified(true);
+    if (r) {
+      claimed.current.add(r.id); // the server recorded the entry together with the email
+      try {
+        localStorage.setItem("kl_claimed", JSON.stringify([...claimed.current]));
+      } catch {
+        /* ignore */
+      }
+    }
+    setOpen({ step: "done", res: r });
+  }, []);
+
   const ctx = useMemo(() => ({ guard }), [guard]);
 
   return (
     <GateContext.Provider value={ctx}>
       {children}
-      {open && typeof document !== "undefined" ? createPortal(<GateModal state={open} onClose={() => setOpen(null)} />, document.body) : null}
+      {open && typeof document !== "undefined" ? createPortal(<GateModal state={open} onClose={() => setOpen(null)} onUnlocked={onUnlocked} />, document.body) : null}
       {toast && typeof document !== "undefined"
         ? createPortal(
             <div className="kg-toast" role="status">
@@ -136,8 +150,16 @@ export function GateProvider({ children }: { children: ReactNode }) {
   );
 }
 
-function GateModal({ state, onClose }: { state: { step: Step; res: GateResource | null; notice?: string }; onClose: () => void }) {
-  const { step, res, notice } = state;
+const EMAIL_RE = /^[a-z0-9._%+'-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
+
+function GateModal({ state, onClose, onUnlocked }: { state: { step: Step; res: GateResource | null; notice?: string }; onClose: () => void; onUnlocked: (r: GateResource | null) => void }) {
+  const { step: initialStep, res, notice } = state;
+  const [step, setStep] = useState<Step>(initialStep);
+  const [email, setEmail] = useState("");
+  const [trap, setTrap] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => setStep(initialStep), [initialStep]);
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -150,14 +172,26 @@ function GateModal({ state, onClose }: { state: { step: Step; res: GateResource 
     };
   }, [onClose]);
 
-  const verify = () => {
-    if (res) sessionStorage.setItem("kl_pending", JSON.stringify(res));
-    const q = new URLSearchParams({ return: window.location.pathname });
-    if (res) {
-      q.set("resource", res.id);
-      q.set("title", res.title);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const v = email.trim().toLowerCase();
+    if (!EMAIL_RE.test(v) || v.length > 254 || v.includes("..")) return setError("Please enter a valid email address, like name@example.com.");
+    setError("");
+    setBusy(true);
+    try {
+      const r = await fetch("/api/verify-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Requested-With": "klarus" },
+        body: JSON.stringify({ email: v, resource: res?.id || "", title: res?.title || "", website: trap }),
+      });
+      if (r.ok) return onUnlocked(res);
+      const j = (await r.json().catch(() => ({}))) as { error?: string };
+      setError(j.error === "invalid_email" ? "That email does not look right. Please check it." : j.error === "rate" ? "Too many tries. Please wait a minute and try again." : "Something went wrong. Please try again.");
+    } catch {
+      setError("Could not reach the server. Check your connection and try again.");
+    } finally {
+      setBusy(false);
     }
-    window.location.href = `/api/auth/google/start?${q}`;
   };
 
   return (
@@ -190,19 +224,45 @@ function GateModal({ state, onClose }: { state: { step: Step; res: GateResource 
               <a className="kg-btn kg-btn--red" href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer">
                 1. Subscribe on YouTube
               </a>
-              <button type="button" className="kg-btn kg-btn--dark" onClick={verify}>
+              <button type="button" className="kg-btn kg-btn--dark" onClick={() => setStep("email")}>
                 2. I subscribed, verify
               </button>
             </div>
+            <p className="kg-fine">Free forever. No payment and no account. You will only be asked for your email next.</p>
+          </>
+        )}
+
+        {step === "email" && (
+          <>
+            <span className="kg-badge">Last step</span>
+            <h2 id="kg-title">Enter your email to unlock</h2>
+            <p className="kg-lead">
+              We will send your welcome email and the free resources there.
+              {res ? <> You are unlocking <strong>{res.title}</strong>.</> : null}
+            </p>
+            <form className="kg-form" onSubmit={submit} noValidate>
+              <label>
+                Email address
+                <input type="email" inputMode="email" autoComplete="email" autoFocus required maxLength={254} placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error} />
+              </label>
+              <input className="kg-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} />
+              {error ? <p className="kg-notice" role="alert">{error}</p> : null}
+              <button type="submit" className="kg-btn kg-btn--dark" disabled={busy}>
+                {busy ? "Unlocking…" : "Unlock for free"}
+              </button>
+              <button type="button" className="kg-btn kg-btn--ghost" onClick={() => setStep("subscribe")}>
+                Back
+              </button>
+            </form>
             <p className="kg-fine">
-              Verification uses Google sign-in. We read your subscription list (read-only) plus your name and email so we can send you updates and run giveaways. We never see your password, never post anything, and do not keep Google access.
+              By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. You can unsubscribe from emails at any time.
             </p>
           </>
         )}
 
         {step === "done" && (
           <>
-            <span className="kg-badge kg-badge--ok">Subscription verified</span>
+            <span className="kg-badge kg-badge--ok">Unlocked</span>
             <h2 id="kg-title">{res ? "You are in. It is all yours." : "Thanks for subscribing"}</h2>
             <p className="kg-lead">{res ? <>Click <strong>{res.title}</strong> again to use it.</> : "Go back to any resource and use it."}</p>
             <button type="button" className="kg-btn kg-btn--dark" onClick={onClose}>

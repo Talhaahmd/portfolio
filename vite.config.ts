@@ -123,6 +123,21 @@ function devGateMock(): Plugin {
           res.setHeader("Content-Type", "text/html");
           return res.end(`<body style="font-family:sans-serif;max-width:420px;margin:80px auto;text-align:center"><h2>Dev mock of Google</h2><p>On the live site Google checks your real YouTube subscriptions. Pick a result to simulate:</p><p><a href="${q("sub")}">Simulate: subscribed</a></p><p><a href="${q("notsub")}">Simulate: NOT subscribed</a></p></body>`);
         }
+        if (url.pathname === "/api/verify-email" && req.method === "POST") {
+          let body = "";
+          req.on("data", (c) => (body += c));
+          req.on("end", () => {
+            res.setHeader("Content-Type", "application/json");
+            const b = JSON.parse(body || "{}");
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email || "")) {
+              res.statusCode = 400;
+              return res.end('{"error":"invalid_email"}');
+            }
+            res.setHeader("Set-Cookie", "kl_sub=dev; Path=/; Max-Age=2592000; SameSite=Lax");
+            res.end(JSON.stringify({ ok: true, entryId: "KL-DEVTEST" }));
+          });
+          return;
+        }
         if (url.pathname === "/api/entry" && req.method === "POST") {
           let body = "";
           req.on("data", (c) => (body += c));
