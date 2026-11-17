@@ -77,7 +77,7 @@ function seoFiles(siteUrl: string, env: Record<string, string>, dates: ReturnTyp
       this.emitFile({
         type: "asset",
         fileName: "robots.txt",
-        source: `User-agent: *\nAllow: /\n\n# AI search and assistant crawlers are welcome\n${bots.map((b) => `User-agent: ${b}\nAllow: /\n`).join("\n")}\nSitemap: ${siteUrl}/sitemap.xml\n`,
+        source: `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\n\n# AI search and assistant crawlers are welcome\n${bots.map((b) => `User-agent: ${b}\nAllow: /\n`).join("\n")}\nSitemap: ${siteUrl}/sitemap.xml\n`,
       });
       this.emitFile({
         type: "asset",

@@ -1,0 +1,26 @@
+.kg-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,14,.62);backdrop-filter:blur(4px)}
+.kg-modal{position:relative;width:100%;max-width:460px;max-height:92vh;overflow:auto;background:#fff;color:#111;border-radius:22px;padding:30px 28px 26px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.kg-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:#f1f1f1;cursor:pointer;font-size:14px}
+.kg-badge{display:inline-block;padding:5px 11px;border-radius:999px;background:#ffe9e7;color:#d1281b;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.kg-badge--ok{background:#e1f6ea;color:#127a43}
+.kg-modal h2{margin:14px 0 8px;font-size:26px;line-height:1.15;letter-spacing:-.02em;font-weight:600}
+.kg-lead{margin:0 0 16px;font-size:15px;line-height:1.5;color:#444}
+.kg-notice{margin:0 0 14px;padding:11px 13px;border-radius:12px;background:#fff4e5;color:#7a4300;font-size:14px;line-height:1.45}
+.kg-channel{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #eee;border-radius:16px;background:#fafafa;margin-bottom:14px}
+.kg-channel strong{display:block;font-size:16px}
+.kg-channel span:last-child{font-size:13px;color:#666}
+.kg-yt{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#ff0000;color:#fff;flex:none}
+.kg-steps{display:grid;gap:10px}
+.kg-btn{display:block;width:100%;padding:14px 18px;border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;transition:transform .15s,opacity .15s}
+.kg-btn:hover{transform:translateY(-1px)}
+.kg-btn:disabled{opacity:.6;cursor:default}
+.kg-btn--red{background:#ff0000;color:#fff}
+.kg-btn--dark{background:#111;color:#fff}
+.kg-fine{margin:14px 0 0;font-size:12px;line-height:1.45;color:#777}
+.kg-form{display:grid;gap:12px}
+.kg-form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#333}
+.kg-form input:not(.kg-trap){padding:12px 14px;border:1px solid #d9d9d9;border-radius:12px;font:inherit;font-size:15px}
+.kg-form input:focus{outline:2px solid #111;border-color:transparent}
+.kg-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.kg-modal code{padding:2px 6px;border-radius:6px;background:#f1f1f1;font-size:13px}
+.kg-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:100001;max-width:calc(100vw - 32px);padding:13px 18px;border-radius:14px;background:#111;color:#fff;font-size:14px;box-shadow:0 12px 36px rgba(0,0,0,.3)}

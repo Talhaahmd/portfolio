@@ -1,3 +1,4 @@
+import { useGate } from "@/lib/gate";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router-dom";
@@ -8,6 +9,7 @@ const PER_PAGE = 24;
 const CHANNEL_URL = "https://www.youtube.com/@Talhaspeaksai?sub_confirmation=1";
 
 function DesignModal({ s, onClose }: { s: AiSite; onClose: () => void }) {
+    const { guard } = useGate();
     const [broken, setBroken] = useState(false);
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -38,7 +40,7 @@ function DesignModal({ s, onClose }: { s: AiSite; onClose: () => void }) {
                     </div>
                     <div className="aw-mbtns">
                         <a className="aw-yt" href={CHANNEL_URL} target="_blank" rel="noreferrer">Visit channel</a>
-                        <button type="button" className="aw-copy" onClick={() => window.open(s.url, "_blank", "noopener,noreferrer")}>
+                        <button type="button" className="aw-copy" onClick={() => guard({ id: `ai-website:${s.title}`, title: s.title }, () => window.open(s.url, "_blank", "noopener,noreferrer"))}>
                             Copy prompt
                         </button>
                     </div>

@@ -9,10 +9,13 @@ import AiWebsitesPage from "@/pages/AiWebsitesPage";
 import LeadGenerationPage from "@/pages/LeadGenerationPage";
 import EmailMarketingPage from "@/pages/EmailMarketingPage";
 import RoadmapPage from "@/pages/RoadmapPage";
+import AdminEntriesPage from "@/pages/AdminEntriesPage";
+import { GateProvider } from "@/lib/gate";
 import NotFoundPage from "@/pages/NotFoundPage";
 
 export default function App() {
   return (
+    <GateProvider>
     <Routes>
       <Route element={<MainLayout headerStyle={5} footerStyle={5} />}>
         <Route path="/" element={<Home5Page />} />
@@ -27,6 +30,7 @@ export default function App() {
 
       <Route element={<MainLayout headerStyle={2} footerStyle={2} />}>
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/admin/entries" element={<AdminEntriesPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
@@ -37,5 +41,6 @@ export default function App() {
       <Route path="/index-5" element={<Navigate to="/" replace />} />
       <Route path="/index-5-dark" element={<Navigate to="/" replace />} />
     </Routes>
+    </GateProvider>
   );
 }

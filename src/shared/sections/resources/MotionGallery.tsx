@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import items from "@/data/claudeMotionGraphics.json";
+import { useGate } from "@/lib/gate";
 import "./MotionGallery.css";
 
 const YOUTUBE_URL = "https://youtu.be/I1t-e21brR8";
@@ -59,6 +60,7 @@ function PromptModal({ item, onClose }: { item: Item; onClose: () => void }) {
         };
     }, [onClose]);
 
+    const { guard } = useGate();
     const copy = useCallback(async () => {
         try {
             await navigator.clipboard.writeText(item.prompt);
@@ -101,7 +103,7 @@ function PromptModal({ item, onClose }: { item: Item; onClose: () => void }) {
                             {item.post ? (
                                 <a className="mg-link" href={item.post} target="_blank" rel="noreferrer">View post on X</a>
                             ) : null}
-                            <button type="button" className={`mg-copy${copied ? " done" : ""}`} onClick={copy}>
+                            <button type="button" className={`mg-copy${copied ? " done" : ""}`} onClick={() => guard({ id: `motion:${item.title}`, title: item.title }, copy)}>
                                 {copied ? "Copied!" : "Copy prompt"}
                             </button>
                         </div>
@@ -119,7 +121,7 @@ function PromptModal({ item, onClose }: { item: Item; onClose: () => void }) {
                             </a>
                         </div>
                     ) : null}
-                    <pre className="mg-prompt">{item.prompt}</pre>
+                    <pre className="mg-prompt" style={{ userSelect: "none" }} onCopy={(e) => { e.preventDefault(); guard({ id: `motion:${item.title}`, title: item.title }, copy); }} onContextMenu={(e) => e.preventDefault()}>{item.prompt}</pre>
                 </div>
             </div>
         </div>,

@@ -97,5 +97,11 @@
       ]
     }
   ],
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/admin/entries",
+      "destination": "/index.html"
+    }
+  ]
 }

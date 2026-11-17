@@ -1,3 +1,4 @@
+import { GatedLink } from "@/lib/gate";
 import "./resources-mobile.css";
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
@@ -36,6 +37,9 @@ type Resource = {
     img: string;
     imgLg: string;
 };
+
+// Downloads, repos and the jobs channel are subscriber-only. The community and social profiles stay free.
+const GATED = new Set(["01", "02", "03", "04", "06", "07", "08", "11"]);
 
 export const RESOURCES: Resource[] = [
     {
@@ -227,6 +231,10 @@ function ResourceList({ items }: { items: Resource[] }) {
                                         <Link to={r.href} className="card-award-link">
                                             {inner}
                                         </Link>
+                                    ) : GATED.has(r.number) ? (
+                                        <GatedLink href={r.href} className="card-award-link" gate={{ id: `roadmap:${r.number}`, title: r.title }}>
+                                            {inner}
+                                        </GatedLink>
                                     ) : (
                                         <a
                                             href={r.href}

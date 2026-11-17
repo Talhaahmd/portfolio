@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { TEMPLATES, type EmailTemplate } from "./templates";
+import { useGate } from "@/lib/gate";
 import "./email-marketing.css";
 
 // Hero images are hosted with the site. Previews load them from the current origin; copied HTML points at the live site so it works anywhere.
@@ -69,6 +70,7 @@ function LivePreview({ template }: { template: EmailTemplate }) {
 type View = "desktop" | "mobile" | "code";
 
 function PreviewModal({ template, onClose, onCopy, copied, startView = "desktop" }: { template: EmailTemplate; onClose: () => void; onCopy: () => void; copied: boolean; startView?: View }) {
+    const { guard } = useGate();
     const [view, setView] = useState<View>(startView);
     const codeRef = useRef<HTMLTextAreaElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
@@ -99,7 +101,7 @@ function PreviewModal({ template, onClose, onCopy, copied, startView = "desktop"
                     <div className="em-modal__tools">
                         <div className="em-seg" role="group" aria-label="Preview mode">
                             {(["desktop", "mobile", "code"] as View[]).map((v) => (
-                                <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>
+                                <button key={v} type="button" aria-pressed={view === v} onClick={() => (v === "code" ? guard({ id: `email-template:${template.id}`, title: template.name + " template" }, () => setView(v)) : setView(v))}>
                                     {v === "code" ? "Code" : v === "mobile" ? "Mobile" : "Desktop"}
                                 </button>
                             ))}
@@ -133,6 +135,7 @@ function PreviewModal({ template, onClose, onCopy, copied, startView = "desktop"
 }
 
 export default function EmailTemplateGallery() {
+    const { guard } = useGate();
     const [open, setOpen] = useState<{ t: EmailTemplate; view: View } | null>(null);
     const [copiedId, setCopiedId] = useState<string | null>(null);
     const timer = useRef<number>(0);
@@ -172,7 +175,7 @@ export default function EmailTemplateGallery() {
                                 <span className="em-tag">{t.category}</span>
                                 <h3>{t.name}</h3>
                                 <div className="em-card__actions">
-                                    <button type="button" className="em-btn em-btn--primary" onClick={() => copy(t)}>
+                                    <button type="button" className="em-btn em-btn--primary" onClick={() => guard({ id: `email-template:${t.id}`, title: t.name + " template" }, () => copy(t))}>
                                         {copiedId === t.id ? "Copied!" : "Copy HTML"}
                                     </button>
                                     <button type="button" className="em-btn em-btn--ghost" onClick={() => setOpen({ t, view: "desktop" })}>
@@ -187,7 +190,7 @@ export default function EmailTemplateGallery() {
                     {copiedId ? `${TEMPLATES.find((t) => t.id === copiedId)?.name} HTML copied to clipboard` : ""}
                 </p>
             </div>
-            {open ? <PreviewModal key={open.t.id + open.view} template={open.t} startView={open.view} onClose={() => setOpen(null)} onCopy={() => copy(open.t)} copied={copiedId === open.t.id} /> : null}
+            {open ? <PreviewModal key={open.t.id + open.view} template={open.t} startView={open.view} onClose={() => setOpen(null)} onCopy={() => guard({ id: `email-template:${open.t.id}`, title: open.t.name + " template" }, () => copy(open.t))} copied={copiedId === open.t.id} /> : null}
         </section>
     );
 }

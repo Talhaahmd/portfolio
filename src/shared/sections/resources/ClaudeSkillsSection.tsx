@@ -1,3 +1,4 @@
+import { GatedLink } from "@/lib/gate";
 import RevealText from "@/shared/effects/RevealText";
 import "./ClaudeSkillsSection.css";
 
@@ -137,16 +138,15 @@ export default function ClaudeSkillsSection({ className }: ClaudeSkillsSectionPr
                                     <div className="row align-items-center cs-item">
                                         <div className="col-lg-6 col-12">
                                             <div className="d-flex flex-column justify-content-center h-100 py-4 px-2">
-                                                <a
+                                                <GatedLink
                                                     className="cs-card-link"
                                                     href={skill.repo}
-                                                    target="_blank"
-                                                    rel="noreferrer"
+                                                    gate={{ id: `skill:${skill.number}`, title: skill.title }}
                                                     aria-label={`${skill.title} — open ${skill.repoName} on GitHub`}
                                                 >
                                                     <span className="cs-num">{skill.number}</span>
                                                     <h2 className="cs-title">{skill.title}</h2>
-                                                </a>
+                                                </GatedLink>
                                                 <p className="cs-tagline neutral-950">{skill.tagline}</p>
                                                 <p className="fz-font-2xl neutral-950 reveal-text mb-4">
                                                     <RevealText>{skill.description}</RevealText>
@@ -161,10 +161,10 @@ export default function ClaudeSkillsSection({ className }: ClaudeSkillsSectionPr
                                                         {PLAY_ICON}
                                                         Watch full tutorial
                                                     </a>
-                                                    <a className="cs-btn gh" href={skill.repo} target="_blank" rel="noreferrer">
+                                                    <GatedLink className="cs-btn gh" href={skill.repo} gate={{ id: `skill:${skill.number}`, title: skill.title }}>
                                                         {GITHUB_ICON}
                                                         GitHub repository
-                                                    </a>
+                                                    </GatedLink>
                                                 </div>
                                             </div>
                                         </div>
