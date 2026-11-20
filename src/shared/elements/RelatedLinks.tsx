@@ -10,8 +10,9 @@ const ALL = [
   { to: "/resources", img: thumb("I1t-e21brR8"), title: "Claude Motion Graphics" },
   { to: "/claude-skills", img: thumb("V9xPG7KTbbI"), title: "Claude Skills for Freelancers" },
   { to: "/ai-websites", img: thumb("z9LbYi_YeOU"), title: "AI Websites" },
-  { to: "/lead-generation", img: thumb("hSNBZ6rMn6o"), title: "Lead Generation" },
+  { to: "/lead-generation", img: thumb("hSNBZ6rMn6o"), title: "LinkedIn Lead Generation" },
   { to: "/email-marketing", img: thumb("5BzJjlostn8"), title: "Email Marketing" },
+  { to: "/get-clients-with-instagram", img: thumb("o_47sa6OiGc"), title: "Get Clients with Instagram" },
 ];
 
 // "Keep exploring" cards: the other resource pages (current page excluded).

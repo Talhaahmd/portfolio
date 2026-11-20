@@ -13,13 +13,15 @@ const PAGE_SOURCES: Record<string, string> = {
   "/ai-websites": "src/pages/AiWebsitesPage.tsx",
   "/lead-generation": "src/pages/LeadGenerationPage.tsx",
   "/email-marketing": "src/pages/EmailMarketingPage.tsx",
+  "/get-clients-with-instagram": "src/pages/InstagramClientsPage.tsx",
   "/90-days-roadmap": "src/pages/RoadmapPage.tsx",
   "/contact": "src/pages/ContactPage.tsx",
 };
 
 function git(cmd: string) {
   try {
-    return execSync(`git ${cmd}`, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    // timeout: git can hang on slow or cloud-synced folders; fall back to today's date instead of blocking dev/build
+    return execSync(`git ${cmd}`, { stdio: ["ignore", "pipe", "ignore"], timeout: 4000 }).toString().trim();
   } catch {
     return "";
   }
@@ -44,6 +46,7 @@ const SITEMAP_PATHS = [
   { path: "/ai-websites", priority: "0.8" },
   { path: "/lead-generation", priority: "0.8" },
   { path: "/email-marketing", priority: "0.8" },
+  { path: "/get-clients-with-instagram", priority: "0.8" },
   { path: "/90-days-roadmap", priority: "0.8" },
   { path: "/contact", priority: "0.6" },
   { path: "/privacy", priority: "0.3" },
@@ -84,7 +87,7 @@ function seoFiles(siteUrl: string, env: Record<string, string>, dates: ReturnTyp
       this.emitFile({
         type: "asset",
         fileName: "llms.txt",
-        source: `# Talha Speaks AI\n\n> Talha (Talha Speaks AI, @talhaspeaksai) is an AI creator based in Lahore, Pakistan. He teaches Claude, AI automation (n8n) and practical AI skills on YouTube and builds AI software.\n\n## Key pages\n- [Home](${siteUrl}/): Who Talha Speaks AI is, what he teaches, and FAQs\n- [About Talha](${siteUrl}/about): Background, career, clients, certifications and highlights\n- [Claude Motion Graphics](${siteUrl}/resources): 83 AI motion graphics made with Claude, each with the exact prompt\n- [Claude Skills for Freelancers](${siteUrl}/claude-skills): Six Claude skills for marketing, sales and client work\n- [Email Marketing Guide](${siteUrl}/email-marketing): Guide to generating leads with email, plus 24 free HTML email templates\n- [90 Days Roadmap](${siteUrl}/90-days-roadmap): Action plan and free downloads to land international remote jobs\n- [Contact](${siteUrl}/contact): Book a call or send a message\n\n## Official profiles\n- YouTube: https://www.youtube.com/@Talhaspeaksai\n- X: https://x.com/talhaspeaksai\n- Instagram: https://www.instagram.com/talhaspeaksai/\n- LinkedIn: https://www.linkedin.com/in/muhammad-talha50/\n- GitHub: https://github.com/Talhaahmd\n`,
+        source: `# Talha Speaks AI\n\n> Talha (Talha Speaks AI, @talhaspeaksai) is an AI creator based in Lahore, Pakistan. He teaches Claude, AI automation (n8n) and practical AI skills on YouTube and builds AI software.\n\n## Key pages\n- [Home](${siteUrl}/): Who Talha Speaks AI is, what he teaches, and FAQs\n- [About Talha](${siteUrl}/about): Background, career, clients, certifications and highlights\n- [Claude Motion Graphics](${siteUrl}/resources): 83 AI motion graphics made with Claude, each with the exact prompt\n- [Claude Skills for Freelancers](${siteUrl}/claude-skills): Six Claude skills for marketing, sales and client work\n- [Email Marketing Guide](${siteUrl}/email-marketing): Guide to generating leads with email, plus 24 free HTML email templates\n- [Get Clients with Instagram](${siteUrl}/get-clients-with-instagram): Checklist, roadmap, business ideas and master prompts for winning clients through Instagram\n- [90 Days Roadmap](${siteUrl}/90-days-roadmap): Action plan and free downloads to land international remote jobs\n- [Contact](${siteUrl}/contact): Book a call or send a message\n\n## Official profiles\n- YouTube: https://www.youtube.com/@Talhaspeaksai\n- X: https://x.com/talhaspeaksai\n- Instagram: https://www.instagram.com/talhaspeaksai/\n- LinkedIn: https://www.linkedin.com/in/muhammad-talha50/\n- GitHub: https://github.com/Talhaahmd\n`,
       });
     },
   };

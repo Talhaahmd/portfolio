@@ -15,7 +15,7 @@ export default function LeadGenerationPage() {
         jsonLd={[itemListSchema("Lead generation and roadmap resources", RESOURCES.map((r) => ({ name: r.title, description: r.description })))]}
       />
       <ResourcesHero
-        title="Lead Generation"
+        title="LinkedIn Lead Generation"
         subtitle="Generate leads with Claude and LinkedIn"
         description="A practical guide to finding prospects on LinkedIn, using Claude to research them and write personal outreach, and turning those conversations into paying clients, without paying for a lead list."
       />

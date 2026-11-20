@@ -9,6 +9,7 @@ import AiWebsitesPage from "@/pages/AiWebsitesPage";
 import LeadGenerationPage from "@/pages/LeadGenerationPage";
 import EmailMarketingPage from "@/pages/EmailMarketingPage";
 import RoadmapPage from "@/pages/RoadmapPage";
+import InstagramClientsPage from "@/pages/InstagramClientsPage";
 import { PrivacyPage, TermsPage } from "@/pages/LegalPages";
 import AdminEntriesPage from "@/pages/AdminEntriesPage";
 import { GateProvider } from "@/lib/gate";
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/ai-websites" element={<AiWebsitesPage />} />
         <Route path="/lead-generation" element={<LeadGenerationPage />} />
         <Route path="/email-marketing" element={<EmailMarketingPage />} />
+        <Route path="/get-clients-with-instagram" element={<InstagramClientsPage />} />
         <Route path="/90-days-roadmap" element={<RoadmapPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />

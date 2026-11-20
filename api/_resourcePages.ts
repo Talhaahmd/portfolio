@@ -60,6 +60,14 @@ export const RESOURCE_PAGES: ResourcePage[] = [
     title: "Your 90 Day Roadmap to a Remote Job From Pakistan",
     text: "Watch the complete walkthrough of the 90-day plan: what to learn, which projects to build, how to set up your portfolio, CV and LinkedIn, and how to start applying to international remote jobs.",
   },
+  {
+    slug: "get-clients-with-instagram",
+    name: "Get Clients with Instagram",
+    path: "/get-clients-with-instagram",
+    videoId: "o_47sa6OiGc",
+    title: "How to Get Clients & Generate Leads on Instagram Using Claude AI & Zernio (A to Z Guide)",
+    text: "Watch the complete A to Z guide to getting clients on Instagram: how to use Claude AI to plan your content, and Zernio to schedule posts and turn comments into conversations and leads.",
+  },
 ];
 
 /** videoId, title and text for a page's video section */

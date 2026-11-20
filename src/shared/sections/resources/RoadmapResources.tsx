@@ -38,6 +38,8 @@ export type Resource = {
     imgLg: string;
     /** Gate id for subscriber-only items (overrides the roadmap default) */
     gateId?: string;
+    /** Explicit override: true gates the link, false leaves it open (default: by number / gateId) */
+    gated?: boolean;
 };
 
 // Downloads, repos and the jobs channel are subscriber-only. The community and social profiles stay free.
@@ -233,7 +235,7 @@ export function ResourceList({ items, topPad = true }: { items: Resource[]; topP
                                         <Link to={r.href} className="card-award-link">
                                             {inner}
                                         </Link>
-                                    ) : r.gateId || GATED.has(r.number) ? (
+                                    ) : (r.gated ?? (r.gateId ? true : GATED.has(r.number))) ? (
                                         <GatedLink href={r.href} className="card-award-link" gate={{ id: r.gateId || `roadmap:${r.number}`, title: r.title }}>
                                             {inner}
                                         </GatedLink>

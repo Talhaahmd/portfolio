@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" font-family="Helvetica, Arial, sans-serif">
+<rect width="600" height="400" fill="#FFF8DC"/><circle cx="60" cy="60" r="90" fill="#FFEBA0" opacity=".7"/>
+<circle cx="300" cy="170" r="92" fill="#FFC145" stroke="#111" stroke-width="3"/>
+<path d="M270 250h60v30a12 12 0 0 1-12 12h-36a12 12 0 0 1-12-12z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M276 270h48M280 284h40" stroke="#111" stroke-width="3"/>
+<path d="M274 190c0-30 52-30 52 0 0 14-10 18-16 30h-20c-6-12-16-16-16-30z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<g stroke="#111" stroke-width="4" stroke-linecap="round"><path d="M300 52V30M200 90l-16-14M400 90l16-14M170 170h-24M430 170h24"/></g>
+<rect x="60" y="250" width="120" height="70" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><text x="120" y="292" font-size="16" font-weight="700" text-anchor="middle">Agency</text>
+<rect x="420" y="250" width="120" height="70" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><text x="480" y="292" font-size="16" font-weight="700" text-anchor="middle">Freelance</text>
+<rect x="60" y="130" width="100" height="56" rx="14" fill="#9DBEFF" stroke="#111" stroke-width="3"/><text x="110" y="165" font-size="15" font-weight="700" text-anchor="middle">Coaching</text>
+<rect x="440" y="130" width="100" height="56" rx="14" fill="#7BD8A8" stroke="#111" stroke-width="3"/><text x="490" y="165" font-size="15" font-weight="700" text-anchor="middle">Content</text>
+</svg>

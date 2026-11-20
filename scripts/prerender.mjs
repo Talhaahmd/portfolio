@@ -6,7 +6,7 @@ import path from "node:path";
 
 const dist = path.resolve("dist");
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const ROUTES = ["/", "/about", "/resources", "/claude-skills", "/ai-websites", "/lead-generation", "/email-marketing", "/90-days-roadmap", "/contact", "/privacy", "/terms", "/404"];
+const ROUTES = ["/", "/about", "/resources", "/claude-skills", "/ai-websites", "/lead-generation", "/email-marketing", "/get-clients-with-instagram", "/90-days-roadmap", "/contact", "/privacy", "/terms", "/404"];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 

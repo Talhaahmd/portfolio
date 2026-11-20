@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" font-family="Helvetica, Arial, sans-serif">
+<rect width="600" height="400" fill="#FFF1E3"/><circle cx="540" cy="340" r="100" fill="#FFD9B3" opacity=".6"/>
+<path d="M70 320 C170 320 130 230 240 230 S 350 130 470 130" stroke="#111" stroke-width="5" fill="none" stroke-dasharray="4 14" stroke-linecap="round"/>
+<circle cx="80" cy="320" r="20" fill="#FFB36B" stroke="#111" stroke-width="3"/><text x="80" y="326" font-size="16" font-weight="700" text-anchor="middle">1</text>
+<circle cx="240" cy="230" r="20" fill="#FF8A3D" stroke="#111" stroke-width="3"/><text x="240" y="236" font-size="16" font-weight="700" text-anchor="middle">2</text>
+<circle cx="360" cy="168" r="20" fill="#FF6B1A" stroke="#111" stroke-width="3"/><text x="360" y="174" font-size="16" font-weight="700" text-anchor="middle">3</text>
+<path d="M470 130V50" stroke="#111" stroke-width="4"/><path d="M470 50h74l-14 20 14 20h-74z" fill="#4CC38A" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="470" cy="130" r="22" fill="#111"/><text x="470" y="136" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">$</text>
+<rect x="70" y="60" width="170" height="86" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="104" cy="94" r="16" fill="#E1306C"/><rect x="132" y="84" width="90" height="10" rx="5" fill="#111"/><rect x="132" y="104" width="70" height="8" rx="4" fill="#DDD"/><rect x="88" y="124" width="134" height="8" rx="4" fill="#DDD"/>
+<text x="300" y="375" font-size="18" font-weight="700" text-anchor="middle">FOLLOWERS  →  CLIENTS</text>
+</svg>
