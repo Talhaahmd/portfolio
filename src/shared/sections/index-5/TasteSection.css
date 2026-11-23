@@ -1,0 +1,33 @@
+/* "Good is easier to make, taste is harder to fake": layout and rhythm of the Refokus stats section, in this site's DM Sans and orange accent */
+.tz { position: relative; background: var(--at-neutral-0, #fefefe); color: #0f0f0f; overflow: hidden; padding: 96px 0 0; margin: 0 16px; border-radius: 40px; }
+.tz__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: 24px; padding: 0 36px; }
+.tz__label { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding-top: 10px; white-space: nowrap; }
+.tz__label i { width: 5px; height: 5px; border-radius: 50%; background: #0f0f0f; margin-top: 4px; flex: none; }
+.tz__label span + span { opacity: .45; }
+.tz__title { font-size: clamp(2.4rem, 5vw, 4.5rem); font-weight: 500; line-height: 1.0; letter-spacing: -0.045em; margin: 0; max-width: 14.5ch; }
+.tz__line, .tz__stats { grid-column: 2; }
+.tz__line { height: 1px; background: linear-gradient(90deg, #0f0f0f 0 50%, rgba(15,15,15,.18) 50% 100%); margin: 56px 0 40px; }
+.tz__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.tz__num { display: block; font-size: clamp(5rem, 11.2vw, 10rem); font-weight: 300; line-height: .95; letter-spacing: -0.05em; margin: 0 0 28px; }
+.tz__num em { font-style: normal; color: #ff5a1f; }
+.tz__desc { font-size: 18px; line-height: 1.55; max-width: 30ch; margin: 0 0 22px; color: #1d1d1d; }
+.tz__desc b { font-weight: 700; }
+.tz__link { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: #0f0f0f; border-bottom: 1px solid currentColor; padding: 6px 0; transition: gap .2s; }
+.tz__link:hover { gap: 16px; }
+.tz__all { grid-column: 2; margin-top: 44px; display: flex; gap: 28px; flex-wrap: wrap; }
+.tz__wave { position: relative; height: 420px; margin-top: 24px; pointer-events: none; }
+.tz__wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 991px) {
+  .tz { padding-top: 72px; margin: 0 8px; border-radius: 28px; }
+  .tz__inner { grid-template-columns: 1fr; padding: 0 20px; row-gap: 22px; }
+  .tz__all, .tz__line, .tz__stats { grid-column: 1; }
+  .tz__all { margin-top: 32px; }
+  .tz__line { margin: 40px 0 32px; }
+  .tz__wave { height: 300px; }
+}
+@media (max-width: 575px) {
+  .tz__stats { grid-template-columns: 1fr; gap: 44px; }
+  .tz__num { font-size: clamp(4.6rem, 26vw, 7rem); margin-bottom: 20px; }
+  .tz__desc { font-size: 17px; max-width: none; }
+  .tz__wave { height: 220px; }
+}

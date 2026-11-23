@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
+import WorkList from "@/shared/sections/work/WorkList";
 
-// Home 5 Section 4 - Resources showcase
+// Home 5 Section 4 - Portfolio showcase
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -21,46 +22,8 @@ const ARROW_CIRCLE_SVG = (
     </svg>
 );
 
-const PLUS_ICON = (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-        <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-);
-
-const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-
-const RESOURCES = [
-    {
-        img: thumb("z9LbYi_YeOU"),
-        alt: "90 Days Roadmap",
-        tags: ["Roadmap", "Remote Jobs", "CV & LinkedIn"],
-        title: "Your 90 Days Roadmap",
-        description:
-            "A step-by-step plan to build in-demand skills, create real projects, polish your CV and LinkedIn, and land international remote jobs from Pakistan.",
-        linkText: "START THE ROADMAP",
-        href: "/90-days-roadmap",
-    },
-    {
-        img: thumb("I1t-e21brR8"),
-        alt: "Claude Motion Graphics",
-        tags: ["Motion Graphics", "Claude Code", "Prompts"],
-        title: "Claude Motion Graphics",
-        description:
-            "83 AI motion graphics made with Claude, each with the exact prompt. Copy a prompt or remix the idea into a paid service.",
-        linkText: "BROWSE THE GALLERY",
-        href: "/resources",
-    },
-    {
-        img: thumb("V9xPG7KTbbI"),
-        alt: "Claude Skills",
-        tags: ["Claude Skills", "Marketing", "Sales"],
-        title: "Claude Skills for Freelancers",
-        description:
-            "Six Claude skills for marketing, sales and client work, with setup steps and a full video walkthrough.",
-        linkText: "SEE THE SKILLS",
-        href: "/claude-skills",
-    },
-];
+// Home page portfolio highlights (shown in this order, the first one opens by default)
+const FEATURED = ["cokeplan-supply-chain-demand-planning", "ustahub-service-marketplace", "narrow-security-outsourced-sales"];
 
 export default function Section4() {
     return (
@@ -72,8 +35,8 @@ export default function Section4() {
                             <div className="col-lg-7">
                                 <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                                     <span className="text-uppercase">
-                                        <span className="text-1">LEARN &amp; BUILD</span>
-                                        <span className="text-2">LEARN &amp; BUILD</span>
+                                        <span className="text-1">SELECTED WORK</span>
+                                        <span className="text-2">SELECTED WORK</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}
@@ -81,7 +44,7 @@ export default function Section4() {
                                     </i>
                                 </span>
                                 <h2 className="reveal-text mb-0">
-                                    <RevealText>My resources</RevealText>
+                                    <RevealText>My portfolio</RevealText>
                                 </h2>
                             </div>
                             <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
@@ -91,13 +54,13 @@ export default function Section4() {
                                     data-fade-from="bottom"
                                     data-ease="bounce"
                                 >
-                                    <Link className="at-btn-circle" to="/90-days-roadmap" aria-label="Get free resources">
+                                    <Link className="at-btn-circle" to="/portfolio" aria-label="Read all case studies">
                                         {ARROW_CIRCLE_SVG}
                                     </Link>
-                                    <Link className="at-btn z-index-1" to="/90-days-roadmap">
-                                        Get Free Resources
+                                    <Link className="at-btn z-index-1" to="/portfolio">
+                                        Read All Case Studies
                                     </Link>
-                                    <Link className="at-btn-circle" to="/90-days-roadmap" aria-label="Get free resources">
+                                    <Link className="at-btn-circle" to="/portfolio" aria-label="Read all case studies">
                                         {ARROW_CIRCLE_SVG}
                                     </Link>
                                 </div>
@@ -105,46 +68,8 @@ export default function Section4() {
                         </div>
                     </div>
 
-                    <div className="container pt-70">
-                        <div className="row g-4">
-                            {RESOURCES.map((r) => (
-                                <div key={r.href} className="col-lg-4 col-md-6">
-                                    <div className="card_case__studies-list card_case__studies-list--row">
-                                        <div className="card_case__studies-card card_case__studies-card--overlay bg-neutral-100">
-                                            <div className="card_case__studies-visual anim-zoomin">
-                                                <Link to={r.href}>
-                                                    <img
-                                                        src={r.img}
-                                                        alt={r.alt}
-                                                        width={600}
-                                                        height={338}
-                                                        loading="lazy"
-                                                        style={{ aspectRatio: "16 / 9", objectFit: "cover" }}
-                                                    />
-                                                </Link>
-                                                <div className="card_case__studies-tags-overlay">
-                                                    {r.tags.map((tag) => (
-                                                        <Link key={tag} to={r.href} className="card_case__studies-tag">
-                                                            {tag}
-                                                        </Link>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                            <div className="card_case__studies-footer mt-10 bg-neutral-0 flex-column align-items-start gap-2">
-                                                <h3 className="card_case__studies-footer-title neutral-900 mb-0 h5">
-                                                    <Link to={r.href}>{r.title}</Link>
-                                                </h3>
-                                                <p className="neutral-900 mb-0 fz-sm">{r.description}</p>
-                                                <Link to={r.href} className="card_case__studies-link neutral-900">
-                                                    <span className="neutral-900"> {r.linkText}</span>
-                                                    {PLUS_ICON}
-                                                </Link>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
+                    <div className="pt-70">
+                        <WorkList slugs={FEATURED} filters={false} />
                     </div>
                 </section>
             </div>

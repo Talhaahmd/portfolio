@@ -33,6 +33,8 @@ const RESOURCE_LINKS: Item[] = RESOURCE_GROUPS.flatMap((g) => g.links);
 const MENU_LINKS: Item[] = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
+  { to: "/portfolio", label: "Portfolio" },
+  { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
 ];
 

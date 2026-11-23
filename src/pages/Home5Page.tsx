@@ -7,7 +7,7 @@ import Section4 from "@/shared/sections/index-5/Section4";
 import Section5 from "@/shared/sections/index-5/Section5";
 import Section6 from "@/shared/sections/index-5/Section6";
 import Section7 from "@/shared/sections/index-5/Section7";
-import Section8 from "@/shared/sections/index-5/Section8";
+import TasteSection from "@/shared/sections/index-5/TasteSection";
 
 export default function Home5Page() {
   return (
@@ -30,7 +30,7 @@ export default function Home5Page() {
       <Section5 />
       <Section6 />
       <AboutFaq />
-      <Section8 />
+      <TasteSection />
 
     </>
   );

@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import fs from "node:fs";
 
 // Pages that should appear in sitemap.xml (keep in sync with src/App.tsx)
 // Source file whose git history decides each page's published/modified dates
@@ -16,7 +17,25 @@ const PAGE_SOURCES: Record<string, string> = {
   "/get-clients-with-instagram": "src/pages/InstagramClientsPage.tsx",
   "/90-days-roadmap": "src/pages/RoadmapPage.tsx",
   "/contact": "src/pages/ContactPage.tsx",
+  "/blog": "src/pages/BlogPage.tsx",
+  "/portfolio": "src/pages/PortfolioWorkPage.tsx",
 };
+
+// Blog posts live in Supabase; scripts/sync-blog.mjs snapshots them here before every build
+const PROJECT_SLUGS: string[] = (() => {
+  try {
+    return [...fs.readFileSync(path.resolve("src/data/projects.ts"), "utf8").matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]);
+  } catch {
+    return [];
+  }
+})();
+const BLOG_POSTS: { slug: string; title: string; excerpt: string; published: boolean; updated_at: string; published_at: string }[] = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.resolve("src/data/blog.generated.json"), "utf8")).filter((p: { published: boolean }) => p.published);
+  } catch {
+    return [];
+  }
+})();
 
 function git(cmd: string) {
   try {
@@ -48,6 +67,8 @@ const SITEMAP_PATHS = [
   { path: "/email-marketing", priority: "0.8" },
   { path: "/get-clients-with-instagram", priority: "0.8" },
   { path: "/90-days-roadmap", priority: "0.8" },
+  { path: "/blog", priority: "0.9" },
+  { path: "/portfolio", priority: "0.9" },
   { path: "/contact", priority: "0.6" },
   { path: "/privacy", priority: "0.3" },
   { path: "/terms", priority: "0.3" },
@@ -73,10 +94,14 @@ function seoFiles(siteUrl: string, env: Record<string, string>, dates: ReturnTyp
         (p) =>
           `  <url><loc>${siteUrl}${p.path === "/" ? "/" : p.path}</loc><lastmod>${dates[p.path]?.modified ?? ""}</lastmod><priority>${p.priority}</priority></url>`,
       ).join("\n");
+      const blogUrls = BLOG_POSTS.map(
+        (b) => `  <url><loc>${siteUrl}/blog/${b.slug}</loc><lastmod>${b.updated_at.slice(0, 10)}</lastmod><priority>0.7</priority></url>`,
+      ).join("\n");
+      const projectUrls = PROJECT_SLUGS.map((s) => `  <url><loc>${siteUrl}/portfolio/${s}</loc><priority>0.7</priority></url>`).join("\n");
       this.emitFile({
         type: "asset",
         fileName: "sitemap.xml",
-        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n${projectUrls}\n${blogUrls}\n</urlset>\n`,
       });
       const bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"];
       this.emitFile({
@@ -87,7 +112,7 @@ function seoFiles(siteUrl: string, env: Record<string, string>, dates: ReturnTyp
       this.emitFile({
         type: "asset",
         fileName: "llms.txt",
-        source: `# Talha Speaks AI\n\n> Talha (Talha Speaks AI, @talhaspeaksai) is an AI creator based in Lahore, Pakistan. He teaches Claude, AI automation (n8n) and practical AI skills on YouTube and builds AI software.\n\n## Key pages\n- [Home](${siteUrl}/): Who Talha Speaks AI is, what he teaches, and FAQs\n- [About Talha](${siteUrl}/about): Background, career, clients, certifications and highlights\n- [Claude Motion Graphics](${siteUrl}/resources): 83 AI motion graphics made with Claude, each with the exact prompt\n- [Claude Skills for Freelancers](${siteUrl}/claude-skills): Six Claude skills for marketing, sales and client work\n- [Email Marketing Guide](${siteUrl}/email-marketing): Guide to generating leads with email, plus 24 free HTML email templates\n- [Get Clients with Instagram](${siteUrl}/get-clients-with-instagram): Checklist, roadmap, business ideas and master prompts for winning clients through Instagram\n- [90 Days Roadmap](${siteUrl}/90-days-roadmap): Action plan and free downloads to land international remote jobs\n- [Contact](${siteUrl}/contact): Book a call or send a message\n\n## Official profiles\n- YouTube: https://www.youtube.com/@Talhaspeaksai\n- X: https://x.com/talhaspeaksai\n- Instagram: https://www.instagram.com/talhaspeaksai/\n- LinkedIn: https://www.linkedin.com/in/muhammad-talha50/\n- GitHub: https://github.com/Talhaahmd\n`,
+        source: `# Talha Speaks AI\n\n> Talha (Talha Speaks AI, @talhaspeaksai) is an AI creator based in Lahore, Pakistan. He teaches Claude, AI automation (n8n) and practical AI skills on YouTube and builds AI software.\n\n## Key pages\n- [Home](${siteUrl}/): Who Talha Speaks AI is, what he teaches, and FAQs\n- [About Talha](${siteUrl}/about): Background, career, clients, certifications and highlights\n- [Claude Motion Graphics](${siteUrl}/resources): 83 AI motion graphics made with Claude, each with the exact prompt\n- [Claude Skills for Freelancers](${siteUrl}/claude-skills): Six Claude skills for marketing, sales and client work\n- [Email Marketing Guide](${siteUrl}/email-marketing): Guide to generating leads with email, plus 24 free HTML email templates\n- [Get Clients with Instagram](${siteUrl}/get-clients-with-instagram): Checklist, roadmap, business ideas and master prompts for winning clients through Instagram\n- [90 Days Roadmap](${siteUrl}/90-days-roadmap): Action plan and free downloads to land international remote jobs\n- [Portfolio](${siteUrl}/portfolio): Selected AI automation, website and content workflow projects\n- [Blog](${siteUrl}/blog): Practical guides on international clients, cold email, LinkedIn and Instagram lead generation, free AI tools and faceless AI video\n- [Contact](${siteUrl}/contact): Book a call or send a message\n\n## Blog posts\n${BLOG_POSTS.map((b) => `- [${b.title}](${siteUrl}/blog/${b.slug}): ${b.excerpt}`).join("\n")}\n\n## Official profiles\n- YouTube: https://www.youtube.com/@Talhaspeaksai\n- X: https://x.com/talhaspeaksai\n- Instagram: https://www.instagram.com/talhaspeaksai/\n- LinkedIn: https://www.linkedin.com/in/muhammad-talha50/\n- GitHub: https://github.com/Talhaahmd\n`,
       });
     },
   };
