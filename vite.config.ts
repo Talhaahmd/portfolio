@@ -22,6 +22,8 @@ const PAGE_SOURCES: Record<string, string> = {
 };
 
 // Blog posts live in Supabase; scripts/sync-blog.mjs snapshots them here before every build
+// lastmod for case studies = last commit touching the project data
+const PROJECTS_LASTMOD = (git("log -1 --format=%cs -- src/data/projects.ts") || new Date().toISOString().slice(0, 10));
 const PROJECT_SLUGS: string[] = (() => {
   try {
     return [...fs.readFileSync(path.resolve("src/data/projects.ts"), "utf8").matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]);
@@ -97,7 +99,7 @@ function seoFiles(siteUrl: string, env: Record<string, string>, dates: ReturnTyp
       const blogUrls = BLOG_POSTS.map(
         (b) => `  <url><loc>${siteUrl}/blog/${b.slug}</loc><lastmod>${b.updated_at.slice(0, 10)}</lastmod><priority>0.7</priority></url>`,
       ).join("\n");
-      const projectUrls = PROJECT_SLUGS.map((s) => `  <url><loc>${siteUrl}/portfolio/${s}</loc><priority>0.7</priority></url>`).join("\n");
+      const projectUrls = PROJECT_SLUGS.map((s) => `  <url><loc>${siteUrl}/portfolio/${s}</loc><lastmod>${PROJECTS_LASTMOD}</lastmod><priority>0.7</priority></url>`).join("\n");
       this.emitFile({
         type: "asset",
         fileName: "sitemap.xml",

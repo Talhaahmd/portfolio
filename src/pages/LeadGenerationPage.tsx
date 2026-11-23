@@ -11,7 +11,7 @@ export default function LeadGenerationPage() {
     <>
       <PageMeta
         title="Lead Generation With Claude and LinkedIn"
-        description="Learn how to generate leads with Claude and LinkedIn: find the right prospects, write outreach that gets replies and turn conversations into clients. Full video guide plus free resources."
+        description="Generate leads with Claude and LinkedIn: find the right prospects, write outreach that gets replies and turn chats into clients. Video guide included."
         jsonLd={[itemListSchema("Lead generation and roadmap resources", RESOURCES.map((r) => ({ name: r.title, description: r.description })))]}
       />
       <ResourcesHero

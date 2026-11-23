@@ -32,7 +32,7 @@ try {
     html = setMeta(html, /<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(m.description)}" />`);
     html = setMeta(html, /<meta name="robots"[^>]*>/, `<meta name="robots" content="${m.noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />`);
     html = setMeta(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${esc(url)}" />`);
-    html = setMeta(html, /<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${m.isHome ? "website" : "article"}" />`);
+    html = setMeta(html, /<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${m.isArticle ? "article" : "website"}" />`);
     html = setMeta(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(m.fullTitle)}" />`);
     html = setMeta(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(m.description)}" />`);
     html = setMeta(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${esc(url)}" />`);

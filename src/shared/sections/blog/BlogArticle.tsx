@@ -113,6 +113,7 @@ export default function BlogArticle({ p, prev, next }: { p: BlogPost; prev?: Blo
           <a href={INSTAGRAM_COMMUNITY} target="_blank" rel="noopener noreferrer">
             Join the Instagram community
           </a>
+          <Link to="/portfolio">See my projects</Link>
           <Link to="/resources">Free resources</Link>
         </div>
       </section>

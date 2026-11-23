@@ -48,7 +48,7 @@ export default function PageMeta({ title, description, favicon, image, noindex, 
     meta("name", "robots", m.noindex ? "noindex, follow" : "index, follow, max-image-preview:large");
     upsert('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" }), "href", m.url);
 
-    meta("property", "og:type", m.isHome ? "website" : "article");
+    meta("property", "og:type", m.isArticle ? "article" : "website");
     meta("property", "og:site_name", "Talha Speaks AI");
     meta("property", "og:title", m.fullTitle);
     meta("property", "og:description", m.description);

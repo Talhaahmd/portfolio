@@ -11,8 +11,8 @@ export default function AiWebsitesPage() {
     return (
         <>
             <PageMeta
-                title="AI Websites: Free Hero and Website Prompt Designs"
-                description="Browse 239 free AI website and hero designs with live hover previews, filter by category, and open each prompt on MotionSites. Plus the 90 day roadmap to start earning."
+                title="AI Websites: Free Website Prompts"
+                description="Browse 239 free AI website and hero designs with live previews, filter by category and open each prompt on MotionSites. Plus the 90 day roadmap."
             />
             <ResourcesHero
                 title="AI Websites"

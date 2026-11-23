@@ -43,7 +43,10 @@ export function buildMeta(input: PageMetaInput, pathname: string, extra: object[
   const path = canonicalPath(pathname);
   const url = absUrl(path);
   const isHome = path === "/";
-  const fullTitle = input.title.includes(SITE_NAME) ? input.title : `${input.title} | ${SITE_NAME}`;
+  // The brand suffix is added only when the whole title still fits in about 60 characters (what Google shows)
+  const withBrand = `${input.title} | ${SITE_NAME}`;
+  const fullTitle = input.title.includes(SITE_NAME) || withBrand.length > 60 ? input.title : withBrand;
+  const isArticle = path.startsWith("/blog/");
   const description = input.description || DEFAULT_DESCRIPTION;
   const image = input.image || OG_IMAGE;
   const noindex = !!input.noindex;
@@ -76,7 +79,7 @@ export function buildMeta(input: PageMetaInput, pathname: string, extra: object[
         ...extra,
       ];
 
-  return { path, url, isHome, fullTitle, description, image, noindex, jsonLd };
+  return { path, url, isHome, isArticle, fullTitle, description, image, noindex, jsonLd };
 }
 
 export function itemListSchema(name: string, items: { name: string; url?: string; description?: string }[]) {

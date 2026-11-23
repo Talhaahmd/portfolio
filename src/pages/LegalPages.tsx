@@ -95,7 +95,7 @@ export function PrivacyPage() {
 
 export function TermsPage() {
     return (
-        <Shell title="Terms of Service" description="Terms for using klarus.io and the free Talha Speaks AI resources unlocked by subscribing to the YouTube channel.">
+        <Shell title="Terms of Service" description="Terms for using klarus.io and the free Talha Speaks AI resources unlocked by subscribing to the YouTube channel, including acceptable use and liability.">
             <p>By using klarus.io (“the site”) you agree to these terms.</p>
 
             <H>Free resources</H>

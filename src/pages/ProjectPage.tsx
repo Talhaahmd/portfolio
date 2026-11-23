@@ -21,8 +21,8 @@ export default function ProjectPage() {
   return (
     <div style={style}>
       <PageMeta
-        title={p.title}
-        description={p.description}
+        title={p.seoTitle}
+        description={p.metaDescription}
         jsonLd={[
           {
             "@context": "https://schema.org",

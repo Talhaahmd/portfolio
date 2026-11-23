@@ -2,6 +2,10 @@
 // When screenshots arrive, add `images: [wide, small, small]` to a project and the mockups are replaced automatically.
 export type Project = {
   slug: string;
+  /** <title> text, kept short so the full title stays under 60 characters */
+  seoTitle: string;
+  /** Meta description, 110 to 160 characters */
+  metaDescription: string;
   /** Short name shown as the row title */
   name: string;
   /** Full case study title */
@@ -30,6 +34,8 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     slug: "cokeplan-supply-chain-demand-planning",
+    seoTitle: "CokePlan: AI Demand Planning",
+    metaDescription: "CokePlan is an AI planning cockpit for Coca-Cola that joins demand forecasting, production, inventory and shipments in one view. A pilot case study.",
     name: "CokePlan",
     title: "CokePlan: AI-Driven Supply Chain & Demand Planning",
     client: "Coca-Cola",
@@ -59,6 +65,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "ustahub-service-marketplace",
+    seoTitle: "Ustahub: Service Marketplace",
+    metaDescription: "How we built and scaled Ustahub, a two-sided service marketplace, to 15,000+ active users across Georgia and Uzbekistan without outside investment.",
     name: "Ustahub",
     title: "Ustahub: Building & Scaling a Multi-Country Service Marketplace",
     client: "Ustahub",
@@ -93,6 +101,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "wusuq-legal-services",
+    seoTitle: "Wusuq: Legal Services Platform",
+    metaDescription: "Wusuq is a legal services marketplace covering 518 cities and 4,500+ lawyer profiles, built to make lawyers and court documents easy to reach in Pakistan.",
     name: "Wusuq",
     title: "Wusuq: Digitizing Legal Services Across Pakistan",
     client: "Wusuq",
@@ -125,6 +135,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "narrow-security-outsourced-sales",
+    seoTitle: "Narrow Security: Outsourced Sales",
+    metaDescription: "How we ran outsourced sales and business development for Narrow Security: prospecting, lead qualification and outreach in the US security industry.",
     name: "Narrow Security",
     title: "Narrow Security: Outsourced Sales & Business Development",
     client: "Narrow Security",
@@ -154,6 +166,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "zarrar-360-erp-security",
+    seoTitle: "Zarrar 360: ERP & Security",
+    metaDescription: "Zarrar 360 is an enterprise ERP and security management platform for Parwest Group that centralizes operations, resources and reporting across locations.",
     name: "Zarrar 360",
     title: "Zarrar 360: Enterprise ERP & Security Management Solution",
     client: "Parwest Group",
@@ -182,6 +196,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "petsmart-shopify-store-organic-marketing",
+    seoTitle: "PetSmart: Shopify Store & Marketing",
+    metaDescription: "A Shopify e-commerce storefront paired with an organic marketing strategy to attract customers without paid advertising. Project scope and approach.",
     name: "PetSmart",
     title: "PetSmart: Shopify E-commerce Store & Organic Marketing Growth",
     client: "PetSmart",
@@ -200,6 +216,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "puma-petroleums-regional-sales-engineering",
+    seoTitle: "Puma Petroleums: Sales Engineering",
+    metaDescription: "Regional sales engineering and client acquisition for Puma Petroleums across Punjab, with sales tracking aligned to the company's existing ERP.",
     name: "Puma Petroleums",
     title: "Puma Petroleums: Regional Sales Engineering & Client Acquisition",
     client: "Puma Petroleums",

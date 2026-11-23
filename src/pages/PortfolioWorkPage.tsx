@@ -9,8 +9,8 @@ export default function PortfolioWorkPage() {
   return (
     <>
       <PageMeta
-        title="Portfolio: AI Automation, Websites and Workflows"
-        description="Selected projects by Talha Speaks AI: AI automations, lead generation systems, websites and content workflows built for clinics, agencies and creators."
+        title="Portfolio: AI, Sales & Software Projects"
+        description="Selected projects by Talha Speaks AI: AI automation, marketplaces, enterprise software and outsourced sales, with a case study for each."
         jsonLd={[itemListSchema("Portfolio projects", PROJECTS.map((p) => ({ name: p.name, url: absUrl("/portfolio"), description: p.description })))]}
       />
       <WorkHero />

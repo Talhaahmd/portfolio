@@ -4,8 +4,8 @@ import { postUrl, useBlogPosts } from "@/lib/blog";
 import BlogHero from "@/shared/sections/blog/BlogHero";
 import BlogIndex from "@/shared/sections/blog/BlogIndex";
 
-const TITLE = "Blog: Claude, AI Services and Instagram Clients";
-const DESC = "Practical guides on finding international clients, cold email and LinkedIn outreach, Instagram lead generation, free AI tools and faceless AI video, with real numbers and sources.";
+const TITLE = "Blog: Claude, Clients and Content";
+const DESC = "Practical guides on international clients, cold email, LinkedIn and Instagram lead generation, free AI tools and faceless video, with real numbers.";
 
 export default function BlogPage() {
   const posts = useBlogPosts();
