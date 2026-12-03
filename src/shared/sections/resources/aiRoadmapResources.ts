@@ -26,6 +26,16 @@ const LIST: Omit<Resource, "number">[] = [
         ...img("roadmap"),
     },
     {
+        title: "Prompts",
+        description:
+            "The prompts used in the video: build instructions and follow-ups for LeadSpark, ClinicFlow and Clone Me, in one Word document.",
+        href: "/api/download?file=ai-engineer-prompts",
+        gated: true,
+        gateId: "ai-roadmap:prompts",
+        label: "Download",
+        ...img("master-prompts"),
+    },
+    {
         title: "Lead Gen Project",
         description:
             "Beginner: LeadSpark, a sales and client acquisition workspace in plain HTML, CSS and JavaScript. A frontend demo covering lead discovery, scoring, outreach and pipeline.",

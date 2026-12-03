@@ -124,6 +124,9 @@
     }
   ],
   "functions": {
+    "api/download.ts": {
+      "includeFiles": "private/**"
+    },
     "api/cron/announce.ts": {
       "maxDuration": 60
     },
