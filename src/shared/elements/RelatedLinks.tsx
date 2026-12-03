@@ -7,7 +7,7 @@ const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 // Resource pages only. Thumbnails are the YouTube videos used on each page (same style as the home page resource cards).
 const ALL = [
   { to: "/90-days-roadmap", img: thumb("z9LbYi_YeOU"), title: "Your 90 Days Roadmap" },
-  { to: "/ai-engineer-roadmap", img: thumb("TVV1KIVnk8c"), title: "AI Engineer Roadmap" },
+  { to: "/ai-engineer-roadmap", img: thumb("oRgTRvOpwy4"), title: "AI Engineer Roadmap" },
   { to: "/resources", img: thumb("I1t-e21brR8"), title: "Claude Motion Graphics" },
   { to: "/claude-skills", img: thumb("V9xPG7KTbbI"), title: "Claude Skills for Freelancers" },
   { to: "/ai-websites", img: thumb("z9LbYi_YeOU"), title: "AI Websites" },
