@@ -11,8 +11,8 @@ const SUBSCRIBE_URL = `${CHANNEL_HANDLE_URL}?sub_confirmation=1`;
 export type GateResource = { id: string; title: string };
 type Step = "subscribe" | "email" | "done";
 
-type Ctx = { guard: (r: GateResource, action: () => void) => void };
-const GateContext = createContext<Ctx>({ guard: (_r, action) => action() });
+type Ctx = { guard: (r: GateResource, action: () => void) => void; notify: (message: string) => void };
+const GateContext = createContext<Ctx>({ guard: (_r, action) => action(), notify: () => {} });
 export const useGate = () => useContext(GateContext);
 
 const MESSAGES: Record<string, string> = {
@@ -132,7 +132,7 @@ export function GateProvider({ children }: { children: ReactNode }) {
     setOpen({ step: "done", res: r });
   }, []);
 
-  const ctx = useMemo(() => ({ guard }), [guard]);
+  const ctx = useMemo(() => ({ guard, notify: showToast }), [guard, showToast]);
 
   return (
     <GateContext.Provider value={ctx}>
@@ -277,7 +277,7 @@ function GateModal({ state, onClose, onUnlocked }: { state: { step: Step; res: G
 
 /** An external link that only opens for verified subscribers (everyone else sees the subscribe popup). */
 export function GatedLink({ href, gate, children, ...rest }: { href: string; gate: GateResource; children: ReactNode } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
-  const { guard } = useGate();
+  const { guard, notify } = useGate();
   return (
     <a
       {...rest}
@@ -287,7 +287,10 @@ export function GatedLink({ href, gate, children, ...rest }: { href: string; gat
       onClick={(e) => {
         e.preventDefault();
         guard(gate, () => {
-          if (!window.open(href, "_blank", "noopener,noreferrer")) window.location.href = href;
+          // No "noopener" feature string here: with it window.open always returns null, so success could not be detected.
+          const tab = window.open(href, "_blank");
+          if (tab) tab.opener = null;
+          else notify("Your browser blocked the new tab. Click again to open it.");
         });
       }}
     >

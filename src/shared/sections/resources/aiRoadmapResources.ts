@@ -1,4 +1,4 @@
-import { RESOURCES, type Resource } from "./RoadmapResources";
+import { DRIVE_URL, RESOURCES, type Resource } from "./RoadmapResources";
 
 const IMG = "/assets/imgs/roadmap";
 const img = (name: string) => ({ img: `${IMG}/${name}.svg`, imgLg: `${IMG}/${name}.svg` });
@@ -18,10 +18,11 @@ const LIST: Omit<Resource, "number">[] = [
         title: "90 Days Roadmap",
         description:
             "Start here: a 90 day plan to build in-demand skills, create projects, polish your CV and LinkedIn, and apply for international remote jobs.",
-        href: "/90-days-roadmap",
-        internal: true,
-        gated: false,
-        label: "Roadmap",
+        href: DRIVE_URL,
+        // Same Drive download and unlock as the roadmap card on the 90 days page.
+        gated: true,
+        gateId: "roadmap:02",
+        label: "Google Drive",
         ...img("roadmap"),
     },
     {
@@ -50,6 +51,7 @@ const LIST: Omit<Resource, "number">[] = [
     },
     {
         ...shared("Claude Skills You Need", "Claude Skills"),
+        internal: false, // every card on this page opens in a new tab
         gated: false,
     },
     { ...shared("Join the Community", "Instagram"), description: "Join the Instagram community channel for updates, resources and conversations with others learning and building with AI.", gated: false },
@@ -61,7 +63,6 @@ const LIST: Omit<Resource, "number">[] = [
         title: "Any Questions?",
         description: "Stuck on a project, or not sure what to learn next? Send me a message.",
         href: "/contact",
-        internal: true,
         gated: false,
         label: "Contact",
         ...img("outreach"),
