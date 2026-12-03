@@ -8,7 +8,7 @@ const dist = path.resolve("dist");
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const BLOG = JSON.parse(fs.readFileSync(path.resolve("src/data/blog.generated.json"), "utf8")).filter((p) => p.published);
 const PROJECT_SLUGS = [...fs.readFileSync(path.resolve("src/data/projects.ts"), "utf8").matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]);
-const ROUTES = ["/portfolio", ...PROJECT_SLUGS.map((s) => `/portfolio/${s}`), "/blog", ...BLOG.map((p) => `/blog/${p.slug}`), "/", "/about", "/resources", "/claude-skills", "/ai-websites", "/lead-generation", "/email-marketing", "/get-clients-with-instagram", "/90-days-roadmap", "/contact", "/privacy", "/terms", "/404"];
+const ROUTES = ["/portfolio", ...PROJECT_SLUGS.map((s) => `/portfolio/${s}`), "/blog", ...BLOG.map((p) => `/blog/${p.slug}`), "/", "/about", "/resources", "/claude-skills", "/ai-websites", "/lead-generation", "/email-marketing", "/get-clients-with-instagram", "/90-days-roadmap", "/ai-engineer-roadmap", "/contact", "/privacy", "/terms", "/404"];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 

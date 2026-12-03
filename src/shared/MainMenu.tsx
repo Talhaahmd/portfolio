@@ -9,7 +9,10 @@ type Item = { to: string; label: string };
 const RESOURCE_GROUPS: { title: string; links: Item[] }[] = [
   {
     title: "Level Up",
-    links: [{ to: "/90-days-roadmap", label: "90 Days Roadmap" }],
+    links: [
+      { to: "/90-days-roadmap", label: "90 Days Roadmap" },
+      { to: "/ai-engineer-roadmap", label: "AI Engineer Roadmap" },
+    ],
   },
   {
     title: "Get Clients",

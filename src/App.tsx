@@ -13,6 +13,7 @@ import ProjectPage from "@/pages/ProjectPage";
 import BlogPage from "@/pages/BlogPage";
 import BlogPostPage from "@/pages/BlogPostPage";
 import RoadmapPage from "@/pages/RoadmapPage";
+import AiEngineerRoadmapPage from "@/pages/AiEngineerRoadmapPage";
 import InstagramClientsPage from "@/pages/InstagramClientsPage";
 import { PrivacyPage, TermsPage } from "@/pages/LegalPages";
 import AdminEntriesPage from "@/pages/AdminEntriesPage";
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/email-marketing" element={<EmailMarketingPage />} />
         <Route path="/get-clients-with-instagram" element={<InstagramClientsPage />} />
         <Route path="/90-days-roadmap" element={<RoadmapPage />} />
+        <Route path="/ai-engineer-roadmap" element={<AiEngineerRoadmapPage />} />
         <Route path="/portfolio" element={<PortfolioWorkPage />} />
         <Route path="/portfolio/:slug" element={<ProjectPage />} />
         <Route path="/blog" element={<BlogPage />} />

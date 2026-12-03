@@ -259,7 +259,12 @@ export function ResourceList({ items, topPad = true }: { items: Resource[]; topP
     );
 }
 
-export default function RoadmapResources() {
+type RoadmapResourcesProps = { items?: Resource[]; quote?: string };
+
+export default function RoadmapResources({
+    items = RESOURCES,
+    quote = "Everything you need to go from learning to landing your first international remote role, in one place.",
+}: RoadmapResourcesProps) {
     return (
         <section className="home-2-section-7 pt-120 pb-120">
             <div className="container">
@@ -269,7 +274,7 @@ export default function RoadmapResources() {
                     </div>
                 </div>
 
-                <ResourceList items={RESOURCES} />
+                <ResourceList items={items} />
 
                 <div className="row">
                     <div className="col-lg-7 col-12 ms-auto pt-80">
@@ -277,10 +282,7 @@ export default function RoadmapResources() {
                             <div className="icon">{DIAMOND_SVG}</div>
                             <div className="content">
                                 <h3 className="revert-text mb-0 reveal-text h5">
-                                    <RevealText>
-                                        Everything you need to go from learning to landing your first
-                                        international remote role, in one place.
-                                    </RevealText>
+                                    <RevealText>{quote}</RevealText>
                                 </h3>
                             </div>
                         </div>

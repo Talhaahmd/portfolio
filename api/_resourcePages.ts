@@ -13,6 +13,14 @@ export type ResourcePage = {
 
 export const RESOURCE_PAGES: ResourcePage[] = [
   {
+    slug: "ai-engineer-roadmap",
+    name: "AI Engineer Roadmap",
+    path: "/ai-engineer-roadmap",
+    videoId: "TVV1KIVnk8c",
+    title: "The Complete AI Engineer Roadmap",
+    text: "Watch the complete walkthrough: the AI engineer roadmap, projects from beginner to advanced, how to build a SaaS and how to market it.",
+  },
+  {
     slug: "90-days-roadmap",
     name: "90 Days Roadmap",
     path: "/90-days-roadmap",
