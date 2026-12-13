@@ -31,7 +31,7 @@
 .aw-rm { padding: 40px 0 80px; }
 .aw-rm-box { background: #111; color: #fff; border-radius: 24px; padding: clamp(28px,5vw,56px); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
 .aw-rm-box h2 { color: #fff; margin: 0 0 10px; font-size: clamp(1.6rem,3vw,2.4rem); }
-.aw-rm-box p { margin: 0; opacity: .8; max-width: 640px; }
+.aw-rm-box p { margin: 0; color: rgba(255,255,255,.82); max-width: 640px; }
 .aw-rm-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .aw-rm-btns a { border-radius: 999px; padding: 12px 22px; font-weight: 600; text-decoration: none; background: #fff; color: #111; border: 1px solid #fff; }
 .aw-rm-btns a.ghost { background: transparent; color: #fff; }

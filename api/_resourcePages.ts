@@ -64,9 +64,9 @@ export const RESOURCE_PAGES: ResourcePage[] = [
     slug: "ai-websites",
     name: "AI Websites",
     path: "/ai-websites",
-    videoId: "z9LbYi_YeOU",
-    title: "Your 90 Day Roadmap to a Remote Job From Pakistan",
-    text: "Watch the complete walkthrough of the 90-day plan: what to learn, which projects to build, how to set up your portfolio, CV and LinkedIn, and how to start applying to international remote jobs.",
+    videoId: "Y8EHAZ4e-iE",
+    title: "Create Amazing 3D Websites With ImagineArt and Claude",
+    text: "Watch the complete walkthrough: generate 3D visuals and motion with ImagineArt, then have Claude build them into a fast, scroll-animated website you can sell to real brands.",
   },
   {
     slug: "get-clients-with-instagram",

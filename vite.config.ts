@@ -170,6 +170,25 @@ function devGateMock(): Plugin {
           });
           return;
         }
+        if (url.pathname === "/api/download") {
+          // Mirrors api/download.ts: only with the unlock cookie, otherwise back to the page that asks for the email.
+          const files: Record<string, { file: string; name: string; page: string }> = {
+            "ai-engineer-prompts": { file: "ai-engineer-prompts.docx", name: "AI-Engineer-Project-Prompts.docx", page: "/ai-engineer-roadmap" },
+            "ai-websites-prompts": { file: "ai-websites-prompts.zip", name: "3D-Website-Prompts.zip", page: "/ai-websites" },
+          };
+          const f = files[url.searchParams.get("file") || ""];
+          if (!f) {
+            res.statusCode = 404;
+            return res.end('{"error":"not_found"}');
+          }
+          if (!verified) {
+            res.statusCode = 302;
+            res.setHeader("Location", f.page);
+            return res.end();
+          }
+          res.setHeader("Content-Disposition", `attachment; filename="${f.name}"`);
+          return res.end(fs.readFileSync(path.resolve("private", f.file)));
+        }
         if (url.pathname === "/api/entry" && req.method === "POST") {
           let body = "";
           req.on("data", (c) => (body += c));

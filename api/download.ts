@@ -13,6 +13,14 @@ const FILES: Record<string, { file: string; name: string; type: string; page: st
     resource: "ai-roadmap:prompts",
     title: "Prompts",
   },
+  "ai-websites-prompts": {
+    file: "ai-websites-prompts.zip",
+    name: "3D-Website-Prompts.zip",
+    type: "application/zip",
+    page: "/ai-websites",
+    resource: "ai-websites:prompts",
+    title: "3D Website Prompts",
+  },
 };
 
 export default async function handler(req: Req, res: Res) {
